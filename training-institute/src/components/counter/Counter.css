@@ -1,0 +1,177 @@
+/* ==========================================
+   COUNTER SECTION
+========================================== */
+
+.counter-section {
+  background: #fff;
+  padding: 20px 0 60px;
+}
+
+.counter-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================
+   CARD
+========================================== */
+
+.counter-card {
+  width: 280px;
+  height: 220px;
+
+  background: #ffffff;
+
+  border: 1px solid #ececec;
+  border-radius: 22px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  transition: all 0.35s ease;
+  cursor: pointer;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* Yellow top border animation */
+
+.counter-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 50%;
+
+  width: 0;
+  height: 4px;
+
+  background: #F4C542;
+
+  transform: translateX(-50%);
+  transition: 0.35s ease;
+}
+
+.counter-card:hover::before {
+  width: 100%;
+}
+
+.counter-card:hover {
+  transform: translateY(-10px);
+
+  border-color: #F4C542;
+
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================
+   ICON
+========================================== */
+
+.counter-icon {
+  color: #F4C542;
+
+  margin-bottom: 20px;
+
+  transition: 0.35s ease;
+}
+
+.counter-card:hover .counter-icon {
+  transform: scale(1.15) rotate(8deg);
+}
+
+/* ==========================================
+   NUMBER
+========================================== */
+
+.counter-number {
+  font-size: 62px;
+  font-weight: 800;
+  line-height: 1;
+
+  color: #2E2E2E;
+
+  margin-bottom: 12px;
+}
+
+/* ==========================================
+   TEXT
+========================================== */
+
+.counter-card p {
+  font-size: 20px;
+  font-weight: 500;
+
+  color: #666;
+
+  margin: 0;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 992px) {
+
+  .counter-grid {
+    gap: 20px;
+  }
+
+  .counter-card {
+    width: 250px;
+    height: 200px;
+  }
+
+  .counter-number {
+    font-size: 54px;
+  }
+
+  .counter-card p {
+    font-size: 18px;
+  }
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+
+  .counter-section {
+    padding: 10px 0 40px;
+  }
+
+  .counter-grid {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .counter-card {
+    width: 100%;
+    max-width: 320px;
+    height: 190px;
+  }
+
+  .counter-number {
+    font-size: 46px;
+  }
+
+  .counter-icon {
+    margin-bottom: 15px;
+  }
+
+  .counter-card p {
+    font-size: 18px;
+  }
+
+}

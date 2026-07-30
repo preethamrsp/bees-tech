@@ -1,0 +1,133 @@
+.pap-section{
+    background:#2E2E2E;
+    padding:100px 0;
+    overflow:hidden;
+}
+
+.pap-section .container{
+    max-width:1200px;
+    margin:auto;
+    padding:0 20px;
+}
+
+.pap-tag{
+    color:#F4C542;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:4px;
+    text-transform:uppercase;
+}
+
+.pap-section h2{
+    color:#fff;
+    font-size:56px;
+    line-height:1.15;
+    margin:25px 0 80px;
+    max-width:650px;
+}
+
+.pap-timeline{
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:40px;
+}
+
+.timeline-line{
+    position:absolute;
+    top:23px;
+    left:0;
+    right:0;
+    height:1px;
+    background:#555;
+    z-index:0;
+}
+
+.pap-card{
+    position:relative;
+    z-index:2;
+}
+
+.step-number{
+    width:48px;
+    height:48px;
+    background:#F4C542;
+    color:#2E2E2E;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-weight:700;
+
+    margin-bottom:35px;
+
+    transition:.3s;
+}
+
+.pap-card:hover .step-number{
+    transform:translateY(-6px) rotate(-5deg);
+}
+
+.pap-card h3{
+    color:#fff;
+    font-size:28px;
+    margin-bottom:18px;
+}
+
+.pap-card p{
+    color:#bdbdbd;
+    line-height:1.8;
+    font-size:17px;
+}
+
+.pap-card:hover p{
+    color:#fff;
+}
+
+@media(max-width:992px){
+
+.pap-section h2{
+font-size:46px;
+}
+
+.pap-timeline{
+grid-template-columns:repeat(2,1fr);
+gap:50px;
+}
+
+.timeline-line{
+display:none;
+}
+
+}
+
+@media(max-width:768px){
+
+.pap-section{
+padding:70px 0;
+}
+
+.pap-section h2{
+font-size:34px;
+margin-bottom:50px;
+}
+
+.pap-timeline{
+grid-template-columns:1fr;
+gap:40px;
+}
+
+.step-number{
+margin-bottom:20px;
+}
+
+.pap-card h3{
+font-size:24px;
+}
+
+.pap-card p{
+font-size:16px;
+}
+
+}

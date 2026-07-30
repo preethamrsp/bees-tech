@@ -1,0 +1,417 @@
+/* ==========================================
+   CAREER FINDER SECTION
+========================================== */
+
+.career-finder {
+  padding: 90px 20px;
+  background: #f8fafc;
+}
+
+.career-finder .container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.career-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.career-tag {
+  display: inline-block;
+  background: #fff4cf;
+  color: #d4a017;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.career-header h2 {
+  font-size: 42px;
+  color: #2e2e2e;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.career-header p {
+  max-width: 700px;
+  margin: auto;
+  color: #666;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   TOGGLE
+========================================== */
+
+.career-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.career-toggle button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 14px 30px;
+
+  border: none;
+  border-radius: 50px;
+
+  background: white;
+
+  color: #555;
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: .3s;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,.05);
+}
+
+.career-toggle button:hover {
+  transform: translateY(-3px);
+}
+
+.career-toggle button.active {
+  background: #f4c542;
+  color: #2e2e2e;
+}
+
+/* ==========================================
+   SEARCH
+========================================== */
+
+.career-search {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+
+  margin-bottom: 60px;
+
+  flex-wrap: wrap;
+}
+
+.career-search select {
+  width: 380px;
+  padding: 16px 20px;
+
+  border-radius: 12px;
+  border: 1px solid #ddd;
+
+  background: white;
+
+  font-size: 16px;
+
+  outline: none;
+  transition: .3s;
+}
+
+.career-search select:focus {
+  border-color: #f4c542;
+  box-shadow: 0 0 0 4px rgba(244,197,66,.2);
+}
+
+.career-search button {
+  padding: 16px 35px;
+
+  background: #f4c542;
+  color: #2e2e2e;
+
+  border: none;
+  border-radius: 12px;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: .3s;
+}
+
+.career-search button:hover {
+  background: #eab308;
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   RESULTS
+========================================== */
+
+.career-results h3 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: #2e2e2e;
+}
+
+/* ==========================================
+   JOB GRID
+========================================== */
+
+.jobs-grid {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+
+  gap: 30px;
+}
+
+/* ==========================================
+   JOB CARD
+========================================== */
+
+.job-card {
+  background: white;
+
+  border-radius: 22px;
+
+  padding: 30px;
+
+  text-align: center;
+
+  transition: .35s;
+
+  box-shadow: 0 12px 35px rgba(0,0,0,.05);
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.job-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 5px;
+
+  background: #f4c542;
+}
+
+.job-card:hover {
+  transform: translateY(-10px);
+
+  box-shadow: 0 20px 45px rgba(0,0,0,.12);
+}
+
+/* ==========================================
+   ICON
+========================================== */
+
+.job-icon {
+  width: 70px;
+  height: 70px;
+
+  margin: auto;
+
+  background: #fff8df;
+
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #f4c542;
+
+  margin-bottom: 20px;
+}
+
+/* ==========================================
+   JOB TITLE
+========================================== */
+
+.job-card h4 {
+  font-size: 24px;
+
+  color: #2e2e2e;
+
+  margin-bottom: 20px;
+}
+
+/* ==========================================
+   SALARY
+========================================== */
+
+.salary {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 8px;
+
+  color: #16a34a;
+
+  font-weight: 700;
+
+  margin-bottom: 18px;
+}
+
+/* ==========================================
+   DEMAND BADGE
+========================================== */
+
+.demand {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  background: #ecfdf5;
+
+  color: #16a34a;
+
+  padding: 8px 18px;
+
+  border-radius: 30px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  margin-bottom: 25px;
+}
+
+/* ==========================================
+   COURSE
+========================================== */
+
+.recommended-course {
+  margin-bottom: 25px;
+
+  color: #666;
+
+  line-height: 1.8;
+}
+
+.recommended-course strong {
+  display: block;
+
+  color: #2e2e2e;
+
+  margin-top: 8px;
+
+  font-size: 18px;
+}
+
+/* ==========================================
+   BUTTON
+========================================== */
+
+.explore-btn {
+  width: 100%;
+
+  padding: 14px;
+
+  background: #2e2e2e;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 12px;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: .3s;
+}
+
+.explore-btn:hover {
+  background: #f4c542;
+  color: #2e2e2e;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:991px){
+
+.career-header h2{
+font-size:34px;
+}
+
+.career-search select{
+width:100%;
+}
+
+.career-search button{
+width:100%;
+}
+
+}
+
+@media(max-width:768px){
+
+.career-finder{
+padding:70px 20px;
+}
+
+.career-toggle{
+flex-direction:column;
+}
+
+.career-toggle button{
+justify-content:center;
+width:100%;
+}
+
+.career-header h2{
+font-size:30px;
+}
+
+.career-header p{
+font-size:16px;
+}
+
+.jobs-grid{
+grid-template-columns:1fr;
+}
+
+.job-card{
+padding:25px;
+}
+
+}
+
+@media(max-width:480px){
+
+.career-header h2{
+font-size:26px;
+}
+
+.career-search select,
+.career-search button{
+font-size:15px;
+padding:14px;
+}
+
+.job-card h4{
+font-size:22px;
+}
+
+}

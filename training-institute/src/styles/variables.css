@@ -1,0 +1,28 @@
+:root {
+  /* Brand Colors */
+  --primary: #2E2E2E;
+  --secondary: #F4C542;
+
+  /* Neutral Colors */
+  --white: #ffffff;
+  --black: #000000;
+
+  --background: #ffffff;
+  --background-light: #f8f9fa;
+
+  --heading: #1F1F1F;
+  --text: #5F6368;
+
+  --border: #E5E7EB;
+
+  /* Layout */
+  --container-width: 1200px;
+  --section-padding: 80px;
+  --radius: 10px;
+
+  /* Shadow */
+  --shadow: 0 8px 30px rgba(0,0,0,0.08);
+
+  /* Transition */
+  --transition: all 0.3s ease;
+}
