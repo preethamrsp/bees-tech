@@ -8,9 +8,11 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
+const COURSE_FEE = 40000;
+
 function ScholarshipPage() {
   /* ==========================================
-      STUDENT DETAILS
+     STUDENT DETAILS
   ========================================== */
 
   const [student, setStudent] = useState({
@@ -21,18 +23,22 @@ function ScholarshipPage() {
   });
 
   const [cgpa, setCgpa] = useState(7.5);
-  const COURSE_FEE = 40000;
-const fee = COURSE_FEE;
+
+  /* ==========================================
+     FORM CHANGE
+  ========================================== */
 
   const handleChange = (e) => {
-    setStudent({
-      ...student,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setStudent((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
   /* ==========================================
-      SCHOLARSHIP CALCULATION
+     SCHOLARSHIP CALCULATION
   ========================================== */
 
   const scholarship = useMemo(() => {
@@ -46,23 +52,30 @@ const fee = COURSE_FEE;
   }, [cgpa]);
 
   const amountSaved = Math.round(
-    (fee * scholarship) / 100
+    (COURSE_FEE * scholarship) / 100
   );
 
-  const payable = fee - amountSaved;
+  const payable = COURSE_FEE - amountSaved;
 
   /* ==========================================
-      APPLY
+     APPLY FOR SCHOLARSHIP
   ========================================== */
 
   const applyScholarship = () => {
     if (
-      !student.name ||
-      !student.phone ||
-      !student.email ||
+      !student.name.trim() ||
+      !student.phone.trim() ||
+      !student.email.trim() ||
       !student.course
     ) {
       alert("Please fill all the details.");
+      return;
+    }
+
+    if (cgpa < 7) {
+      alert(
+        "A minimum CGPA of 7.0 is required to apply for the merit scholarship."
+      );
       return;
     }
 
@@ -86,37 +99,45 @@ ${student.course}
 
 ━━━━━━━━━━━━━━━━━━━━
 
-Scholarship Details
+SCHOLARSHIP DETAILS
 
-CGPA : ${cgpa}
+CGPA:
+${cgpa.toFixed(1)}
 
-Program Fee :
-₹${fee.toLocaleString("en-IN")}
+Program Fee:
+₹${COURSE_FEE.toLocaleString("en-IN")}
 
-Scholarship :
+Scholarship:
 ${scholarship}%
 
-Scholarship Amount :
+Scholarship Amount:
 ₹${amountSaved.toLocaleString("en-IN")}
 
-Final Payable Fee :
+Final Payable Fee:
 ₹${payable.toLocaleString("en-IN")}
 
-Please contact me regarding the scholarship process.`;
+━━━━━━━━━━━━━━━━━━━━
+
+Please contact me regarding the scholarship process.
+
+Thank you.`;
+
+    const whatsappURL = `https://wa.me/919886667060?text=${encodeURIComponent(
+      message
+    )}`;
 
     window.open(
-      `https://wa.me/918217703077?text=${encodeURIComponent(
-        message
-      )}`,
-      "_blank"
+      whatsappURL,
+      "_blank",
+      "noopener,noreferrer"
     );
   };
 
   return (
-    <section className="scholarship-page">
+    <main className="scholarship-page">
 
       {/* ==========================================
-          HERO
+          HERO SECTION
       ========================================== */}
 
       <section className="scholarship-hero">
@@ -145,17 +166,18 @@ Please contact me regarding the scholarship process.`;
 
       </section>
 
+
       {/* ==========================================
-          CONTENT
+          ELIGIBILITY + CALCULATOR
       ========================================== */}
 
       <section className="eligibility-section">
 
         <div className="container scholarship-grid">
 
-          {/* ==========================
-              LEFT
-          ========================== */}
+          {/* ======================================
+              LEFT SIDE
+          ====================================== */}
 
           <div className="eligibility-left">
 
@@ -166,6 +188,11 @@ Please contact me regarding the scholarship process.`;
             <h2>
               Scholarship Eligibility
             </h2>
+
+
+            {/* ====================================
+                ELIGIBILITY LIST
+            ==================================== */}
 
             <div className="eligibility-list">
 
@@ -180,6 +207,7 @@ Please contact me regarding the scholarship process.`;
 
               </div>
 
+
               <div className="eligibility-item">
 
                 <CheckCircle2 />
@@ -190,6 +218,7 @@ Please contact me regarding the scholarship process.`;
                 </span>
 
               </div>
+
 
               <div className="eligibility-item">
 
@@ -202,23 +231,28 @@ Please contact me regarding the scholarship process.`;
 
               </div>
 
+
               <div className="eligibility-item">
 
                 <CheckCircle2 />
 
                 <span>
-                  Scholarship is granted
-                  based on merit and
-                  availability
+                  Scholarship is granted based
+                  on merit and availability
                 </span>
 
               </div>
 
             </div>
 
+
+            {/* ====================================
+                MERIT RECOGNITION
+            ==================================== */}
+
             <div className="recognition-box">
 
-              <Award size={34} />
+              <Award />
 
               <div>
 
@@ -230,8 +264,7 @@ Please contact me regarding the scholarship process.`;
                   Students receiving scholarships
                   also receive priority placement
                   assistance, internship guidance,
-                  and a merit recognition
-                  certificate.
+                  and a merit recognition certificate.
                 </p>
 
               </div>
@@ -240,11 +273,10 @@ Please contact me regarding the scholarship process.`;
 
           </div>
 
-          {/* Calculator starts here in Part 1B */}
 
-                    {/* ==========================
-              RIGHT
-          ========================== */}
+          {/* ======================================
+              RIGHT SIDE - CALCULATOR
+          ====================================== */}
 
           <div className="calculator">
 
@@ -252,11 +284,14 @@ Please contact me regarding the scholarship process.`;
               SCHOLARSHIP CALCULATOR
             </span>
 
-            <h2>Estimate your Scholarship</h2>
+            <h2>
+              Estimate your Scholarship
+            </h2>
 
-            {/* ==========================
-                STUDENT DETAILS
-            ========================== */}
+
+            {/* ====================================
+                STUDENT FORM
+            ==================================== */}
 
             <div className="student-form">
 
@@ -266,7 +301,9 @@ Please contact me regarding the scholarship process.`;
                 placeholder="Full Name"
                 value={student.name}
                 onChange={handleChange}
+                autoComplete="name"
               />
+
 
               <input
                 type="tel"
@@ -274,7 +311,9 @@ Please contact me regarding the scholarship process.`;
                 placeholder="Phone Number"
                 value={student.phone}
                 onChange={handleChange}
+                autoComplete="tel"
               />
+
 
               <input
                 type="email"
@@ -282,39 +321,47 @@ Please contact me regarding the scholarship process.`;
                 placeholder="Email Address"
                 value={student.email}
                 onChange={handleChange}
+                autoComplete="email"
               />
+
 
               <select
                 name="course"
                 value={student.course}
                 onChange={handleChange}
               >
+
                 <option value="">
                   Select Course
                 </option>
 
                 {courses.map((course) => (
+
                   <option
                     key={course.id}
                     value={course.title}
                   >
                     {course.title}
                   </option>
+
                 ))}
 
               </select>
 
             </div>
 
-            {/* ==========================
-                CGPA
-            ========================== */}
+
+            {/* ====================================
+                CGPA SLIDER
+            ==================================== */}
 
             <div className="slider-box">
 
               <div className="slider-header">
 
-                <span>Your CGPA</span>
+                <span>
+                  Your CGPA
+                </span>
 
                 <strong>
                   {cgpa.toFixed(1)}
@@ -322,60 +369,62 @@ Please contact me regarding the scholarship process.`;
 
               </div>
 
+
               <input
                 type="range"
                 min="0"
                 max="10"
                 step="0.1"
                 value={cgpa}
+                aria-label="Your CGPA"
                 onChange={(e) =>
                   setCgpa(Number(e.target.value))
                 }
               />
 
             </div>
-{/* ==========================
-    PROGRAM FEE
-========================== */}
 
-<div className="slider-box">
 
-  <div className="slider-header">
+            {/* ====================================
+                PROGRAM FEE
+            ==================================== */}
 
-    <span>Program Fee</span>
+            <div className="slider-box">
 
-    <strong>
-      ₹40,000
-    </strong>
+              <div className="slider-header">
 
-  </div>
+                <span>
+                  Program Fee
+                </span>
 
-  <div
-    style={{
-      background: "rgba(255,255,255,0.08)",
-      border: "1px solid rgba(255,255,255,.12)",
-      padding: "18px",
-      borderRadius: "12px",
-      textAlign: "center",
-      color: "#fff",
-      fontWeight: "600",
-      fontSize: "18px",
-    }}
-  >
-    Standard Course Fee
-  </div>
+                <strong>
+                  ₹{COURSE_FEE.toLocaleString("en-IN")}
+                </strong>
 
-</div>
+              </div>
 
-            {/* ==========================
-                RESULT
-            ========================== */}
+
+              <div className="program-fee-box">
+                Standard Course Fee
+              </div>
+
+            </div>
+
+
+            {/* ====================================
+                RESULTS
+            ==================================== */}
 
             <div className="result-grid">
 
+
+              {/* Scholarship */}
+
               <div className="result-card highlight">
 
-                <small>Scholarship</small>
+                <small>
+                  Scholarship
+                </small>
 
                 <h3>
                   {scholarship}%
@@ -383,9 +432,14 @@ Please contact me regarding the scholarship process.`;
 
               </div>
 
+
+              {/* Savings */}
+
               <div className="result-card">
 
-                <small>You Save</small>
+                <small>
+                  You Save
+                </small>
 
                 <h3>
                   ₹{amountSaved.toLocaleString("en-IN")}
@@ -393,9 +447,14 @@ Please contact me regarding the scholarship process.`;
 
               </div>
 
+
+              {/* Final Fee */}
+
               <div className="result-card">
 
-                <small>Final Fee</small>
+                <small>
+                  Final Fee
+                </small>
 
                 <h3>
                   ₹{payable.toLocaleString("en-IN")}
@@ -405,11 +464,13 @@ Please contact me regarding the scholarship process.`;
 
             </div>
 
-            {/* ==========================
-                BUTTON
-            ========================== */}
+
+            {/* ====================================
+                APPLY BUTTON
+            ==================================== */}
 
             <button
+              type="button"
               className="apply-btn"
               onClick={applyScholarship}
             >
@@ -422,7 +483,7 @@ Please contact me regarding the scholarship process.`;
 
       </section>
 
-    </section>
+    </main>
   );
 }
 

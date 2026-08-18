@@ -1,4 +1,6 @@
 import "./PopularCourses.css";
+import { Link } from "react-router-dom";
+
 import {
   Code2,
   Database,
@@ -7,102 +9,152 @@ import {
   BarChart3,
   Brain,
   ArrowRight,
+  Check,
+  Clock3,
 } from "lucide-react";
 
 const courses = [
   {
-    icon: <Code2 size={42} />,
+    icon: Code2,
     title: "Full Stack Development",
     duration: "6 Months",
   },
   {
-    icon: <Cloud size={42} />,
+    icon: Cloud,
     title: "AWS & DevOps",
     duration: "5 Months",
   },
   {
-    icon: <Database size={42} />,
+    icon: Database,
     title: "Data Analytics",
     duration: "4 Months",
   },
   {
-    icon: <Palette size={42} />,
+    icon: Palette,
     title: "UI / UX Design",
     duration: "4 Months",
   },
   {
-    icon: <BarChart3 size={42} />,
+    icon: BarChart3,
     title: "Digital Marketing",
     duration: "3 Months",
   },
   {
-    icon: <Brain size={42} />,
+    icon: Brain,
     title: "Python Programming",
     duration: "4 Months",
   },
 ];
 
+const courseFeatures = [
+  "Live Projects",
+  "Industry Mentors",
+  "Placement Support",
+];
+
 export default function PopularCourses() {
   return (
     <section className="courses-section">
+
       <div className="container">
 
-        <span className="section-tag">
-          OUR COURSES
-        </span>
+        {/* Header */}
+        <div className="courses-header">
 
-        <h2>
-          Popular Job-Ready Courses
-        </h2>
+          <span className="courses-tag">
+            Our Courses
+          </span>
 
-        <p className="section-description">
-          Industry-designed programs that prepare you for
-          today's most in-demand careers.
-        </p>
+          <h2>
+            Popular Job-Ready Courses
+          </h2>
 
-        <div className="courses-grid">
-
-          {courses.map((course, index) => (
-
-            <div className="course-card" key={index}>
-
-              <div className="course-icon">
-                {course.icon}
-              </div>
-
-              <h3>{course.title}</h3>
-
-              <span className="duration">
-                {course.duration}
-              </span>
-
-              <ul>
-                <li>✔ Live Projects</li>
-                <li>✔ Industry Mentors</li>
-                <li>✔ Placement Support</li>
-              </ul>
-
-              <button>
-                Learn More
-                <ArrowRight size={18} />
-              </button>
-
-            </div>
-
-          ))}
+          <p>
+            Industry-designed programs that prepare you with
+            practical skills for today's most in-demand careers.
+          </p>
 
         </div>
 
+        {/* Courses */}
+        <div className="courses-grid">
+
+          {courses.map((course) => {
+
+            const Icon = course.icon;
+
+            return (
+              <div
+                className="course-card"
+                key={course.title}
+              >
+
+                {/* Top */}
+                <div className="course-card-top">
+
+                  <div className="course-icon">
+                    <Icon size={25} />
+                  </div>
+
+                  <div className="course-duration">
+                    <Clock3 size={13} />
+                    {course.duration}
+                  </div>
+
+                </div>
+
+                {/* Course Title */}
+                <h3>
+                  {course.title}
+                </h3>
+
+                {/* Features */}
+                <ul className="course-features">
+
+                  {courseFeatures.map((feature) => (
+                    <li key={feature}>
+
+                      <span className="course-check">
+                        <Check size={12} />
+                      </span>
+
+                      {feature}
+
+                    </li>
+                  ))}
+
+                </ul>
+
+                {/* CTA */}
+                <Link
+                  to="/courses"
+                  className="course-learn-btn"
+                >
+                  Learn More
+                  <ArrowRight size={15} />
+                </Link>
+
+              </div>
+            );
+          })}
+
+        </div>
+
+        {/* View All */}
         <div className="all-courses">
 
-          <button>
+          <Link
+            to="/courses"
+            className="view-courses-btn"
+          >
             View All Courses
-            <ArrowRight size={18} />
-          </button>
+            <ArrowRight size={16} />
+          </Link>
 
         </div>
 
       </div>
+
     </section>
   );
 }

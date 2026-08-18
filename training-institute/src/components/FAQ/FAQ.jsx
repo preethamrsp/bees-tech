@@ -1,6 +1,13 @@
 import "./FAQ.css";
+
 import { useState } from "react";
-import { Plus, Minus } from "lucide-react";
+
+import {
+  Plus,
+  Minus,
+  HelpCircle,
+} from "lucide-react";
+
 
 const faqs = [
   {
@@ -11,17 +18,17 @@ const faqs = [
   {
     question: "How does Pay After Placement work?",
     answer:
-      "Students can join eligible programs and pay the course fee only after receiving a qualifying job offer, subject to the institute's terms and conditions.",
+      "Students can join eligible programs and pay the course fee only after receiving a qualifying job offer, subject to the institute's eligibility requirements and terms.",
   },
   {
     question: "Who is eligible for the merit scholarship?",
     answer:
-      "Students who perform well in the scholarship assessment or satisfy the institute's eligibility criteria can receive partial or full fee waivers.",
+      "Eligible students can receive up to a 25% tuition fee waiver under the BEES Merit Scholarship Program, subject to the institute's scholarship eligibility criteria.",
   },
   {
     question: "Are internships provided?",
     answer:
-      "Yes. Depending on the program, students may receive internship opportunities with startups and industry partners to gain practical experience.",
+      "Depending on the program, students may receive internship opportunities with startups and industry partners to gain practical, real-world experience.",
   },
   {
     question: "Do I get certifications?",
@@ -35,69 +42,137 @@ const faqs = [
   },
 ];
 
+
 export default function FAQ() {
-  const [active, setActive] = useState(null);
+
+  const [active, setActive] = useState(0);
+
 
   const toggle = (index) => {
-    setActive(active === index ? null : index);
+
+    setActive(
+      active === index
+        ? null
+        : index
+    );
+
   };
+
 
   return (
     <section className="faq-section">
 
-      <div className="container">
+      <div className="container faq-container">
 
-        <span className="faq-tag">
-          FAQ
-        </span>
 
-        <h2>
-          Everything you wanted to ask.
-        </h2>
+        {/* Header */}
+
+        <div className="faq-header">
+
+          <span className="faq-tag">
+            <HelpCircle size={13} />
+            Frequently Asked Questions
+          </span>
+
+          <h2>
+            Everything You
+            <br />
+            Wanted to Ask.
+          </h2>
+
+          <p>
+            Find answers to common questions about our
+            courses, placements, scholarships and training
+            programs.
+          </p>
+
+        </div>
+
+
+        {/* FAQ List */}
 
         <div className="faq-list">
 
-          {faqs.map((item, index) => (
+          {faqs.map((item, index) => {
 
-            <div
-              className={`faq-item ${
-                active === index ? "active" : ""
-              }`}
-              key={index}
-            >
+            const isActive = active === index;
 
-              <button
-                className="faq-question"
-                onClick={() => toggle(index)}
+            const answerId =
+              `faq-answer-${index}`;
+
+            const questionId =
+              `faq-question-${index}`;
+
+            return (
+
+              <div
+                className={`faq-item ${
+                  isActive ? "active" : ""
+                }`}
+                key={item.question}
               >
 
-                <span>{item.question}</span>
+                {/* Question */}
 
-                <div className="faq-icon">
+                <button
+                  id={questionId}
+                  className="faq-question"
+                  onClick={() => toggle(index)}
+                  aria-expanded={isActive}
+                  aria-controls={answerId}
+                >
 
-                  {active === index ? (
-                    <Minus size={18} />
-                  ) : (
-                    <Plus size={18} />
-                  )}
+                  <span className="faq-question-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  <span className="faq-question-text">
+                    {item.question}
+                  </span>
+
+
+                  <span className="faq-icon">
+
+                    {isActive ? (
+                      <Minus size={16} />
+                    ) : (
+                      <Plus size={16} />
+                    )}
+
+                  </span>
+
+                </button>
+
+
+                {/* Answer */}
+
+                <div
+                  id={answerId}
+                  className={`faq-answer ${
+                    isActive ? "show" : ""
+                  }`}
+                  role="region"
+                  aria-labelledby={questionId}
+                >
+
+                  <div className="faq-answer-inner">
+
+                    <p>
+                      {item.answer}
+                    </p>
+
+                  </div>
 
                 </div>
 
-              </button>
-
-              <div
-                className={`faq-answer ${
-                  active === index ? "show" : ""
-                }`}
-              >
-                <p>{item.answer}</p>
               </div>
 
-            </div>
+            );
 
-          ))}
+          })}
 
         </div>
+
 
       </div>
 

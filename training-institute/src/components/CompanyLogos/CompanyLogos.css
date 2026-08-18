@@ -1,165 +1,374 @@
-.company-section{
+/* ==========================================
+   COMPANY LOGO SECTION
+========================================== */
 
-    padding:70px 0;
+.company-section {
+    position: relative;
 
-    background:#fff;
+    padding: 15px 0 15px;
 
-    overflow:hidden;
+    background: #f7f8fa;
+
+    overflow: hidden;
 }
 
-.company-section .container{
 
-    text-align:center;
+/* ==========================================
+   HEADER
+========================================== */
 
-    margin-bottom:45px;
+.company-header {
+    max-width: 700px;
+
+    margin: 0 auto 38px;
+
+    text-align: center;
 }
 
-.section-tag{
 
-    color:#F4C542;
+/* Tag */
 
-    font-size:14px;
+.company-tag {
+    display: inline-flex;
 
-    font-weight:700;
+    align-items: center;
 
-    letter-spacing:2px;
+    margin-bottom: 13px;
 
-    text-transform:uppercase;
+    padding: 7px 14px;
+
+    background: rgba(244, 197, 66, 0.14);
+
+    color: #b88908;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+
+    text-transform: uppercase;
 }
 
-.company-section h2{
 
-    font-size:42px;
+/* Heading */
 
-    margin:16px 0;
+.company-header h2 {
+    margin: 0 0 13px;
 
-    color:#2E2E2E;
+    color: #292929;
+
+    font-size: 34px;
+
+    line-height: 1.25;
+
+    font-weight: 750;
+
+    letter-spacing: -0.7px;
 }
 
-.company-section p{
 
-    max-width:650px;
+/* Description */
 
-    margin:auto;
+.company-header p {
+    max-width: 590px;
 
-    color:#666;
+    margin: 0 auto;
 
-    line-height:1.8;
+    color: #6b6b6b;
+
+    font-size: 15px;
+
+    line-height: 1.7;
 }
 
-/* Slider */
 
-.logo-slider{
+/* ==========================================
+   LOGO SLIDER
+========================================== */
 
-    overflow:hidden;
+.logo-slider {
+    position: relative;
 
-    position:relative;
+    width: 100%;
+
+    overflow: hidden;
+
+    padding: 5px 0 10px;
 }
 
-.logo-track{
 
-    display:flex;
+/* Left fade */
 
-    width:max-content;
+.logo-slider::before {
+    content: "";
 
-    animation:scroll 35s linear infinite;
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 100px;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        to right,
+        #f7f8fa 0%,
+        rgba(247, 248, 250, 0) 100%
+    );
 }
 
-.logo-track:hover{
 
-    animation-play-state:paused;
+/* Right fade */
+
+.logo-slider::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    right: 0;
+
+    width: 100px;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        to left,
+        #f7f8fa 0%,
+        rgba(247, 248, 250, 0) 100%
+    );
 }
 
-.logo-item{
 
-    width:180px;
+/* ==========================================
+   LOGO TRACK
+========================================== */
 
-    height:100px;
+.logo-track {
+    display: flex;
 
-    display:flex;
+    align-items: center;
 
-    justify-content:center;
+    width: max-content;
 
-    align-items:center;
+    animation: logoScroll 32s linear infinite;
 
-    margin:0 20px;
-
-    background:#fff;
-
-    border:1px solid #eee;
-
-    border-radius:18px;
-
-    transition:.3s;
+    will-change: transform;
 }
 
-.logo-item:hover{
 
-    transform:translateY(-6px);
+/* Pause on hover */
 
-    box-shadow:0 12px 35px rgba(0,0,0,.08);
+.logo-track:hover {
+    animation-play-state: paused;
 }
 
-.logo-item img{
 
-    width:120px;
+/* ==========================================
+   LOGO ITEM
+========================================== */
 
-    max-height:45px;
+.logo-item {
+    width: 165px;
 
-    object-fit:contain;
+    height: 82px;
 
-    filter:grayscale(100%);
+    margin: 0 10px;
 
-    opacity:.7;
+    display: flex;
 
-    transition:.3s;
+    align-items: center;
+
+    justify-content: center;
+
+    background: #ffffff;
+
+    border: 1px solid #e8e8e8;
+
+    border-radius: 10px;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
-.logo-item:hover img{
 
-    filter:none;
+/* Hover */
 
-    opacity:1;
+.logo-item:hover {
+    transform: translateY(-4px);
+
+    border-color: #dedede;
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.06);
 }
 
-@keyframes scroll{
 
-    from{
+/* ==========================================
+   LOGO IMAGE
+========================================== */
 
-        transform:translateX(0);
+.logo-item img {
+    display: block;
 
+    width: 105px;
+
+    height: 38px;
+
+    object-fit: contain;
+
+    filter: grayscale(100%);
+
+    opacity: 0.65;
+
+    transition:
+        filter 0.3s ease,
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* Logo hover */
+
+.logo-item:hover img {
+    filter: grayscale(0%);
+
+    opacity: 1;
+
+    transform: scale(1.03);
+}
+
+
+/* ==========================================
+   ANIMATION
+========================================== */
+
+@keyframes logoScroll {
+
+    from {
+        transform: translateX(0);
     }
 
-    to{
-
-        transform:translateX(-50%);
-
+    to {
+        transform: translateX(-50%);
     }
 
 }
 
-@media(max-width:768px){
 
-.logo-item{
+/* ==========================================
+   TABLET
+========================================== */
 
-width:140px;
+@media (max-width: 992px) {
 
-height:80px;
+    .company-section {
+        padding: 55px 0 60px;
+    }
 
-margin:0 10px;
+    .company-header h2 {
+        font-size: 31px;
+    }
+
+    .logo-item {
+        width: 150px;
+
+        height: 78px;
+    }
+
+    .logo-item img {
+        width: 95px;
+
+        height: 35px;
+    }
 
 }
 
-.logo-item img{
 
-width:90px;
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .company-section {
+        padding: 50px 0 55px;
+    }
+
+    .company-header {
+        margin-bottom: 30px;
+    }
+
+    .company-header h2 {
+        font-size: 27px;
+
+        letter-spacing: -0.4px;
+    }
+
+    .company-header p {
+        font-size: 14px;
+
+        padding: 0 10px;
+    }
+
+    .logo-slider::before,
+    .logo-slider::after {
+        width: 45px;
+    }
+
+    .logo-item {
+        width: 135px;
+
+        height: 70px;
+
+        margin: 0 7px;
+    }
+
+    .logo-item img {
+        width: 85px;
+
+        height: 32px;
+    }
 
 }
 
-.company-section h2{
 
-font-size:30px;
+/* ==========================================
+   SMALL MOBILE
+========================================== */
 
-}
+@media (max-width: 480px) {
+
+    .company-header h2 {
+        font-size: 24px;
+    }
+
+    .company-tag {
+        font-size: 10px;
+    }
+
+    .logo-item {
+        width: 125px;
+
+        height: 66px;
+    }
+
+    .logo-item img {
+        width: 80px;
+
+        height: 30px;
+    }
 
 }

@@ -1,12 +1,16 @@
 import "./CareerFinder.css";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { degreeData, courseData } from "./careerData";
+
 import {
   GraduationCap,
   BookOpen,
-  Briefcase,
+  BriefcaseBusiness,
   IndianRupee,
-  Sparkles,
+  TrendingUp,
+  Search,
+  ArrowRight,
 } from "lucide-react";
 
 const CareerFinder = () => {
@@ -19,24 +23,35 @@ const CareerFinder = () => {
       ? Object.keys(degreeData)
       : Object.keys(courseData);
 
+  const handleModeChange = (newMode) => {
+    setMode(newMode);
+    setSelected("");
+    setResult(null);
+  };
+
   const handleSearch = () => {
     if (!selected) {
-      alert(`Please select a ${mode}.`);
+      alert(
+        `Please select a ${
+          mode === "degree" ? "degree" : "course"
+        }.`
+      );
       return;
     }
 
-    if (mode === "degree") {
-      setResult(degreeData[selected]);
-    } else {
-      setResult(courseData[selected]);
-    }
+    const selectedResult =
+      mode === "degree"
+        ? degreeData[selected]
+        : courseData[selected];
+
+    setResult(selectedResult);
   };
 
   return (
     <section className="career-finder">
-
       <div className="container">
 
+        {/* Header */}
         <div className="career-header">
 
           <span className="career-tag">
@@ -49,78 +64,85 @@ const CareerFinder = () => {
 
           <p>
             Select your completed degree or preferred course
-            and explore the career opportunities that match
-            your skills.
+            and discover career opportunities that match your
+            skills and interests.
           </p>
 
         </div>
 
-        {/* Toggle */}
+        {/* Finder */}
+        <div className="career-finder-box">
 
-        <div className="career-toggle">
+          {/* Toggle */}
+          <div className="career-toggle">
 
-          <button
-            className={mode === "degree" ? "active" : ""}
-            onClick={() => {
-              setMode("degree");
-              setSelected("");
-              setResult(null);
-            }}
-          >
-            <GraduationCap size={18} />
-            By Degree
-          </button>
+            <button
+              type="button"
+              className={mode === "degree" ? "active" : ""}
+              onClick={() => handleModeChange("degree")}
+            >
+              <GraduationCap size={18} />
+              By Degree
+            </button>
 
-          <button
-            className={mode === "course" ? "active" : ""}
-            onClick={() => {
-              setMode("course");
-              setSelected("");
-              setResult(null);
-            }}
-          >
-            <BookOpen size={18} />
-            By Course
-          </button>
+            <button
+              type="button"
+              className={mode === "course" ? "active" : ""}
+              onClick={() => handleModeChange("course")}
+            >
+              <BookOpen size={18} />
+              By Course
+            </button>
 
-        </div>
+          </div>
 
-        {/* Search */}
+          {/* Search */}
+          <div className="career-search">
 
-        <div className="career-search">
+            <div className="career-select-wrapper">
+              <select
+                value={selected}
+                onChange={(e) => setSelected(e.target.value)}
+              >
+                <option value="">
+                  Select{" "}
+                  {mode === "degree"
+                    ? "your degree"
+                    : "a course"}
+                </option>
 
-          <select
-            value={selected}
-            onChange={(e) => setSelected(e.target.value)}
-          >
+                {options.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-            <option value="">
-              Select {mode === "degree" ? "Degree" : "Course"}
-            </option>
+            <button
+              type="button"
+              className="career-search-btn"
+              onClick={handleSearch}
+            >
+              <Search size={17} />
+              Find Careers
+            </button>
 
-            {options.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-
-          </select>
-
-          <button onClick={handleSearch}>
-            Find Careers
-          </button>
+          </div>
 
         </div>
 
         {/* Results */}
-
         {result && (
-
           <div className="career-results">
 
-            <h3>
-              Recommended Career Opportunities
-            </h3>
+            <div className="career-results-header">
+              <span>Based on your selection</span>
+
+              <h3>
+                Recommended Career Opportunities
+              </h3>
+            </div>
 
             <div className="jobs-grid">
 
@@ -128,8 +150,17 @@ const CareerFinder = () => {
 
                 <div className="job-card" key={index}>
 
-                  <div className="job-icon">
-                    <Briefcase size={26} />
+                  <div className="job-card-top">
+
+                    <div className="job-icon">
+                      <BriefcaseBusiness size={22} />
+                    </div>
+
+                    <div className="demand">
+                      <TrendingUp size={14} />
+                      High Demand
+                    </div>
+
                   </div>
 
                   <h4>{job}</h4>
@@ -137,22 +168,20 @@ const CareerFinder = () => {
                   {result.salary && (
                     <div className="salary">
 
-                      <IndianRupee size={18} />
+                      <IndianRupee size={16} />
 
-                      <span>{result.salary}</span>
+                      <div>
+                        <span>Expected Salary</span>
+                        <strong>{result.salary}</strong>
+                      </div>
 
                     </div>
                   )}
 
-                  <div className="demand">
-                    <Sparkles size={18} />
-                    High Demand
-                  </div>
-
                   {result.course && (
                     <div className="recommended-course">
 
-                      Recommended Course
+                      <span>Recommended Course</span>
 
                       <strong>
                         {result.course}
@@ -161,9 +190,13 @@ const CareerFinder = () => {
                     </div>
                   )}
 
-                  <button className="explore-btn">
+                  <Link
+                    to="/courses"
+                    className="explore-btn"
+                  >
                     Explore Course
-                  </button>
+                    <ArrowRight size={16} />
+                  </Link>
 
                 </div>
 
@@ -172,11 +205,9 @@ const CareerFinder = () => {
             </div>
 
           </div>
-
         )}
 
       </div>
-
     </section>
   );
 };

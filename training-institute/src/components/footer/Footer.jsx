@@ -1,5 +1,15 @@
 import "./Footer.css";
+
+import { Link } from "react-router-dom";
+
 import logo from "../../assets/logos/logo.png";
+
+import {
+  MapPin,
+  Mail,
+  Phone,
+  ArrowUpRight,
+} from "lucide-react";
 
 import {
   FaLinkedinIn,
@@ -8,136 +18,294 @@ import {
   FaFacebookF,
 } from "react-icons/fa6";
 
+
+const instituteLinks = [
+  {
+    label: "About Us",
+    path: "/about",
+  },
+  {
+    label: "Courses",
+    path: "/courses",
+  },
+  {
+    label: "Scholarship",
+    path: "/scholarship",
+  },
+  {
+    label: "Contact Us",
+    path: "/contact",
+  },
+];
+
+
+const programLinks = [
+  "Full Stack Development",
+  "AWS & DevOps",
+  "Data Analytics",
+  "UI / UX Design",
+  "Digital Marketing",
+];
+
+
+const socialLinks = [
+  {
+    label: "LinkedIn",
+    href: "#",
+    icon: FaLinkedinIn,
+  },
+  {
+    label: "Instagram",
+    href: "#",
+    icon: FaInstagram,
+  },
+  {
+    label: "YouTube",
+    href: "#",
+    icon: FaYoutube,
+  },
+  {
+    label: "Facebook",
+    href: "#",
+    icon: FaFacebookF,
+  },
+];
+
+
 function Footer() {
+
+  const currentYear = new Date().getFullYear();
+
+
   return (
     <footer className="footer">
 
       <div className="container footer-container">
 
-        {/* Left Section */}
+
+        {/* ==================================
+            BRAND
+        ================================== */}
 
         <div className="footer-brand">
 
-          <img src={logo} alt="BEES Technologies" className="footer-logo" />
+          <Link
+            to="/"
+            className="footer-logo-link"
+          >
+
+            <img
+              src={logo}
+              alt="BEES Technologies"
+              className="footer-logo"
+            />
+
+          </Link>
+
 
           <p>
-            Empowering Future Innovators Through Skills,
-            Technology, and Career Excellence.
+            Empowering future professionals with
+            industry-ready skills, practical training
+            and career-focused education.
           </p>
 
-          <h4>Learn. Build. Get Placed. Succeed.</h4>
 
-          <div className="social-icons">
+          <span className="footer-brand-line">
+            Learn. Build. Get Placed. Succeed.
+          </span>
 
-            <a href="#">
-              <FaLinkedinIn size={20} />
-            </a>
 
-            <a href="#">
-              <FaInstagram size={20} />
-            </a>
+          {/* Social Media */}
 
-            <a href="#">
-              <FaYoutube size={20} />
-            </a>
+          <div className="footer-socials">
 
-            <a href="#">
-              <FaFacebookF size={20} />
-            </a>
+            {socialLinks.map((social) => {
+
+              const Icon = social.icon;
+
+              return (
+
+                <a
+                  key={social.label}
+                  href={social.href}
+                  aria-label={social.label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+
+                  <Icon size={15} />
+
+                </a>
+
+              );
+
+            })}
 
           </div>
 
         </div>
 
-        {/* Institute */}
 
-        <div className="footer-links">
+        {/* ==================================
+            INSTITUTE
+        ================================== */}
 
-          <h3>Institute</h3>
+        <div className="footer-column">
 
-          <a href="#">About Us</a>
-          <a href="#">Placements</a>
-          <a href="#">Scholarships</a>
-          <a href="#">Internship</a>
+          <h3>
+            Institute
+          </h3>
+
+          <nav className="footer-nav">
+
+            {instituteLinks.map((link) => (
+
+              <Link
+                key={link.label}
+                to={link.path}
+              >
+                {link.label}
+              </Link>
+
+            ))}
+
+          </nav>
 
         </div>
 
-        {/* Programs */}
 
-        <div className="footer-links">
+        {/* ==================================
+            PROGRAMS
+        ================================== */}
 
-          <h3>Programs</h3>
+        <div className="footer-column">
 
-          <a href="#">Data Science & AI</a>
-          <a href="#">Full Stack Engineering</a>
-          <a href="#">Cyber Security</a>
-          <a href="#">Cloud & DevOps</a>
-          <a href="#">Language Programs</a>
+          <h3>
+            Popular Programs
+          </h3>
+
+          <nav className="footer-nav">
+
+            {programLinks.map((program) => (
+
+              <Link
+                key={program}
+                to="/courses"
+              >
+                {program}
+              </Link>
+
+            ))}
+
+          </nav>
 
         </div>
 
-        {/* Contact */}
 
-        <div className="footer-links">
+        {/* ==================================
+            CONTACT
+        ================================== */}
 
-          <h3>Contact</h3>
+        <div className="footer-column footer-contact">
 
-          <div className="contact-item">
+          <h3>
+            Contact
+          </h3>
 
-            
+
+          {/* Address */}
+
+          <div className="footer-contact-item">
+
+            <div className="footer-contact-icon">
+              <MapPin size={15} />
+            </div>
 
             <span>
-              Global Learning Hub,
-              Tech Park,
-              India
+              9th Main Rd, opposite to Zudio, Jayanagar 3rd Block, Jayanagar, Bengaluru, Karnataka 560011
             </span>
 
           </div>
 
-          <div className="contact-item">
 
-            {/* <Mail size={20} /> */}
+          {/* Email */}
 
-            <span>
-              contact@beestechnologies.edu
-            </span>
+          <a
+            href="mailto:admin@beestechnologies.in"
+            className="footer-contact-item"
+          >
 
-          </div>
-
-          <div className="contact-item">
-
-            {/* <Phone size={20} /> */}
+            <div className="footer-contact-icon">
+              <Mail size={15} />
+            </div>
 
             <span>
-              +91 98765 43210
+              admin@beestechnologies.in
             </span>
 
-          </div>
+          </a>
+
+
+          {/* Phone */}
+
+          <a
+            href="tel:+919886667060"
+            className="footer-contact-item"
+          >
+
+            <div className="footer-contact-icon">
+              <Phone size={15} />
+            </div>
+
+            <span>
+              +91 98866 67060
+            </span>
+
+          </a>
+
+
+          {/* Contact CTA */}
+
+          <Link
+            to="/contact"
+            className="footer-contact-link"
+          >
+
+            Get in Touch
+
+            <ArrowUpRight size={14} />
+
+          </Link>
 
         </div>
+
 
       </div>
 
-      {/* Bottom */}
+
+      {/* ==================================
+          FOOTER BOTTOM
+      ================================== */}
 
       <div className="footer-bottom">
 
-        <div className="container bottom-container">
+        <div className="container footer-bottom-container">
 
           <p>
-            © 2026 BEES Technologies Institute.
+            © {currentYear} BEES Technologies.
             All rights reserved.
           </p>
 
-          <div className="bottom-links">
 
-            <a href="#">
+          <div className="footer-legal">
+
+            <Link to="/privacy">
               Privacy Policy
-            </a>
+            </Link>
 
-            <a href="#">
-              Terms of Service
-            </a>
+            <Link to="/terms">
+              Terms & Conditions
+            </Link>
 
           </div>
 
@@ -148,5 +316,6 @@ function Footer() {
     </footer>
   );
 }
+
 
 export default Footer;

@@ -3,238 +3,478 @@
 ========================================== */
 
 .placement-section {
-  padding: 90px 0;
-  background: #f8fafc;
+    padding: 70px 0 75px;
+
+    background: #f7f8fa;
 }
 
-.placement-section .container {
-  max-width: 1200px;
-  margin: auto;
-  padding: 0 20px;
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.placement-header {
+    max-width: 680px;
+
+    margin-bottom: 38px;
 }
+
+
+/* Tag */
 
 .placement-tag {
-  display: inline-block;
-  color: #F4C542;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 15px;
+    display: inline-flex;
+
+    align-items: center;
+
+    margin-bottom: 13px;
+
+    padding: 7px 14px;
+
+    background: rgba(244, 197, 66, 0.14);
+
+    color: #b88908;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.6px;
+
+    text-transform: uppercase;
 }
 
-.placement-section h2 {
-  font-size: 46px;
-  font-weight: 700;
-  color: #2E2E2E;
-  margin-bottom: 15px;
-  line-height: 1.2;
+
+/* Heading */
+
+.placement-header h2 {
+    margin: 0 0 13px;
+
+    color: #292929;
+
+    font-size: 36px;
+
+    line-height: 1.2;
+
+    font-weight: 750;
+
+    letter-spacing: -0.8px;
 }
 
-.placement-description {
-  max-width: 650px;
-  color: #666;
-  font-size: 17px;
-  line-height: 1.8;
-  margin-bottom: 55px;
+
+/* Description */
+
+.placement-header p {
+    max-width: 600px;
+
+    margin: 0;
+
+    color: #6b6b6b;
+
+    font-size: 15px;
+
+    line-height: 1.7;
 }
 
-/* ==========================
-   GRID
-========================== */
+
+/* ==========================================
+   STATISTICS GRID
+========================================== */
 
 .placement-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    background: #ffffff;
+
+    border: 1px solid #e7e7e7;
+
+    border-radius: 12px;
+
+    overflow: hidden;
 }
 
-/* ==========================
-   CARD
-========================== */
+
+/* ==========================================
+   STAT CARD
+========================================== */
 
 .placement-card {
-  background: #ffffff;
-  border-radius: 20px;
-  padding: 28px 24px;
-  text-align: center;
-  border: 1px solid #ececec;
+    position: relative;
 
-  transition: all .35s ease;
+    min-height: 230px;
 
-  box-shadow:
-    0 8px 25px rgba(0,0,0,.05),
-    0 2px 8px rgba(0,0,0,.03);
+    padding: 28px;
 
-  position: relative;
-  overflow: hidden;
+    border-right: 1px solid #eaeaea;
+
+    transition:
+        background 0.3s ease;
 }
 
-.placement-card::before{
-  content:"";
-  position:absolute;
-  left:0;
-  top:0;
-  width:100%;
-  height:4px;
-  background:#F4C542;
-  transform:scaleX(0);
-  transform-origin:left;
-  transition:.35s;
+
+.placement-card:last-child {
+    border-right: none;
 }
 
-.placement-card:hover::before{
-  transform:scaleX(1);
+
+.placement-card:hover {
+    background: #fffdf7;
 }
 
-.placement-card:hover{
-  transform:translateY(-8px);
-  border-color:#F4C542;
-  box-shadow:
-    0 20px 45px rgba(0,0,0,.08),
-    0 10px 20px rgba(244,197,66,.18);
+
+/* Yellow top line */
+
+.placement-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 3px;
+
+    background: var(--secondary);
+
+    transform: scaleX(0);
+
+    transform-origin: left;
+
+    transition: transform 0.3s ease;
 }
 
-/* ==========================
+
+.placement-card:hover::before {
+    transform: scaleX(1);
+}
+
+
+/* ==========================================
    ICON
-========================== */
+========================================== */
 
-.placement-icon{
-  width:70px;
-  height:70px;
+.placement-icon {
+    width: 43px;
 
-  margin:0 auto 20px;
+    height: 43px;
 
-  border-radius:18px;
+    display: flex;
 
-  background:#FFF8E5;
+    align-items: center;
 
-  display:flex;
-  align-items:center;
-  justify-content:center;
+    justify-content: center;
 
-  color:#F4C542;
+    margin-bottom: 22px;
 
-  transition:.35s;
+    background: rgba(244, 197, 66, 0.14);
+
+    color: #c79a18;
+
+    border-radius: 8px;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
 }
 
-.placement-card:hover .placement-icon{
-  transform:rotate(-6deg) scale(1.08);
+
+.placement-card:hover .placement-icon {
+    transform: translateY(-2px);
+
+    background: rgba(244, 197, 66, 0.22);
 }
 
-.placement-icon svg{
-  width:32px;
-  height:32px;
+
+/* ==========================================
+   NUMBER
+========================================== */
+
+.placement-card h3 {
+    margin: 0 0 8px;
+
+    color: #292929;
+
+    font-size: 34px;
+
+    line-height: 1;
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
 }
 
-/* ==========================
-   TEXT
-========================== */
 
-.placement-card h3{
-  font-size:36px;
-  font-weight:700;
-  color:#2E2E2E;
-  margin-bottom:10px;
+/* ==========================================
+   TITLE
+========================================== */
+
+.placement-card h4 {
+    margin: 0 0 10px;
+
+    color: #333333;
+
+    font-size: 15px;
+
+    line-height: 1.4;
+
+    font-weight: 700;
 }
 
-.placement-card h4{
-  font-size:22px;
-  font-weight:600;
-  color:#2E2E2E;
-  margin-bottom:15px;
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.placement-card p {
+    max-width: 210px;
+
+    margin: 0;
+
+    color: #777777;
+
+    font-size: 13px;
+
+    line-height: 1.6;
 }
 
-.placement-card p{
-  font-size:15px;
-  color:#666;
-  line-height:1.7;
-}
 
-/* ==========================
+/* ==========================================
    CTA
-========================== */
+========================================== */
 
-.placement-cta{
-  text-align:center;
-  margin-top:55px;
+.placement-cta {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-top: 22px;
+
+    padding: 20px 24px;
+
+    background: #292929;
+
+    border-radius: 10px;
 }
 
-.placement-cta button{
 
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
+/* CTA Text */
 
-  padding:15px 34px;
+.placement-cta-text {
+    display: flex;
 
-  background:#F4C542;
-  color:#2E2E2E;
+    flex-direction: column;
 
-  border:none;
-  border-radius:50px;
-
-  font-size:16px;
-  font-weight:700;
-
-  cursor:pointer;
-
-  transition:.35s;
+    gap: 4px;
 }
 
-.placement-cta button:hover{
-  transform:translateY(-4px);
-  box-shadow:0 15px 35px rgba(244,197,66,.35);
+
+.placement-cta-text strong {
+    color: #ffffff;
+
+    font-size: 15px;
+
+    font-weight: 700;
 }
 
-/* ==========================
+
+.placement-cta-text span {
+    color: #a9a9a9;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* CTA Button */
+
+.placement-btn {
+    min-height: 43px;
+
+    flex-shrink: 0;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 0 18px;
+
+    background: var(--secondary);
+
+    color: #222222;
+
+    text-decoration: none;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        gap 0.25s ease;
+}
+
+
+.placement-btn:hover {
+    transform: translateY(-2px);
+
+    gap: 10px;
+
+    box-shadow:
+        0 7px 18px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 992px) {
+
+    .placement-section {
+        padding: 60px 0 65px;
+    }
+
+    .placement-header h2 {
+        font-size: 32px;
+    }
+
+    .placement-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .placement-card {
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    .placement-card:nth-child(2) {
+        border-right: none;
+    }
+
+    .placement-card:nth-child(3),
+    .placement-card:nth-child(4) {
+        border-bottom: none;
+    }
+
+}
+
+
+/* ==========================================
    MOBILE
-========================== */
+========================================== */
 
-@media (max-width:768px){
+@media (max-width: 768px) {
 
-  .placement-section{
-    padding:70px 0;
-  }
+    .placement-section {
+        padding: 50px 0 55px;
+    }
 
-  .placement-section h2{
-    font-size:34px;
-  }
+    .placement-header {
+        margin-bottom: 30px;
+    }
 
-  .placement-description{
-    font-size:15px;
-    margin-bottom:35px;
-  }
+    .placement-header h2 {
+        font-size: 28px;
 
-  .placement-grid{
-    grid-template-columns:1fr;
-    gap:18px;
-  }
+        letter-spacing: -0.5px;
+    }
 
-  .placement-card{
-    padding:24px 20px;
-  }
+    .placement-header p {
+        font-size: 14px;
+    }
 
-  .placement-icon{
-    width:60px;
-    height:60px;
-  }
 
-  .placement-icon svg{
-    width:28px;
-    height:28px;
-  }
+    /* Stats */
 
-  .placement-card h3{
-    font-size:30px;
-  }
+    .placement-grid {
+        grid-template-columns: 1fr;
+    }
 
-  .placement-card h4{
-    font-size:19px;
-  }
 
-  .placement-card p{
-    font-size:14px;
-  }
+    .placement-card {
+        min-height: auto;
+
+        padding: 22px;
+
+        border-right: none;
+
+        border-bottom: 1px solid #eaeaea;
+    }
+
+
+    .placement-card:nth-child(3) {
+        border-bottom: 1px solid #eaeaea;
+    }
+
+
+    .placement-card:last-child {
+        border-bottom: none;
+    }
+
+
+    .placement-icon {
+        margin-bottom: 16px;
+    }
+
+
+    .placement-card h3 {
+        font-size: 31px;
+    }
+
+
+    .placement-card p {
+        max-width: 400px;
+    }
+
+
+    /* CTA */
+
+    .placement-cta {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding: 20px;
+    }
+
+
+    .placement-btn {
+        width: 100%;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+
+    .placement-header h2 {
+        font-size: 25px;
+    }
+
+    .placement-card h3 {
+        font-size: 29px;
+    }
 
 }

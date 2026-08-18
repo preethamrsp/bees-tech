@@ -1,20 +1,20 @@
 import "./Hero.css";
-import heroImage from "../../assets/images/hero-image.jpg";
+import heroImage from "../../assets/beestechgallery/10.jpeg";
 
 import {
   ArrowRight,
   Play,
-  CheckCircle,
+  CheckCircle2,
 } from "lucide-react";
+
+import { Link } from "react-router-dom";
 
 const Hero = () => {
   return (
     <section className="hero">
-
       <div className="container hero-container">
 
-        {/* Left */}
-
+        {/* Left Content */}
         <div className="hero-left">
 
           <h1>
@@ -30,78 +30,73 @@ const Hero = () => {
             <span> high-demand opportunities.</span>
           </h2>
 
-          <p>
-            Learn job-ready skills through industry-led
-            training, live projects, internships and
-            dedicated placement support.
+          <p className="hero-description">
+            Learn job-ready skills through industry-led training,
+            live projects, internships and dedicated placement support.
           </p>
 
+          {/* Features */}
           <div className="hero-features">
 
-            <div>
-              <CheckCircle size={18}/>
-              Live Projects
+            <div className="hero-feature">
+              <CheckCircle2 size={18} />
+              <span>Live Projects</span>
             </div>
 
-            <div>
-              <CheckCircle size={18}/>
-              Placement Assistance
+            <div className="hero-feature">
+              <CheckCircle2 size={18} />
+              <span>Placement Assistance</span>
             </div>
 
-            <div>
-              <CheckCircle size={18}/>
-              Industry Mentors
+            <div className="hero-feature">
+              <CheckCircle2 size={18} />
+              <span>Industry Mentors</span>
             </div>
 
-            <div>
-              <CheckCircle size={18}/>
-              Internship Programs
+            <div className="hero-feature">
+              <CheckCircle2 size={18} />
+              <span>Internship Programs</span>
             </div>
 
           </div>
 
+          {/* Buttons */}
           <div className="hero-buttons">
 
-            <button className="primary-btn">
-             <a href="/scholarship">Apply Now</a>
-              <ArrowRight size={18}/>
-            </button>
+            <Link
+              to="/scholarship"
+              className="hero-btn hero-primary-btn"
+            >
+              Apply Now
+              <ArrowRight size={18} />
+            </Link>
 
-            <button className="secondary-btn">
-              <Play size={18}/>
-              <a href="/courses">Explore Courses</a>
-            </button>
+            <Link
+              to="/courses"
+              className="hero-btn hero-secondary-btn"
+            >
+              <Play size={17} />
+              Explore Courses
+            </Link>
 
           </div>
 
         </div>
 
-        {/* Right */}
-
+        {/* Right Image */}
         <div className="hero-right">
 
           <div className="yellow-blob"></div>
 
           <img
             src={heroImage}
-            alt="Student"
+            alt="Student learning professional skills"
             className="hero-image"
           />
-{/* 
-          <div className="placement-card">
-
-            <span>Highest Package</span>
-
-            <h3>₹18.4L</h3>
-
-            <p>Software Engineer</p>
-
-          </div> */}
 
         </div>
 
       </div>
-
     </section>
   );
 };

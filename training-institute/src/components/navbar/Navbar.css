@@ -1,226 +1,331 @@
+/* ==========================================
+   NAVBAR
+========================================== */
+
 .navbar {
     position: sticky;
     top: 0;
     width: 100%;
-    background: #fff;
+    background: #ffffff;
     z-index: 999;
-    transition: 0.3s ease;
+    transition: box-shadow 0.3s ease;
 }
 
 .navbar.sticky {
-    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
 }
 
 .navbar-container {
-    height: 90px;
+    height: 82px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-/* Logo */
 
-.logo img {
-    height: 52px;
+/* ==========================================
+   LOGO
+========================================== */
+
+.logo {
+    display: flex;
+    align-items: center;
 }
 
-/* Desktop Nav */
+.logo img {
+    display: block;
+    height: 50px;
+    width: auto;
+}
+
+
+/* ==========================================
+   DESKTOP NAVIGATION
+========================================== */
 
 .desktop-nav {
     display: flex;
     align-items: center;
-    gap: 34px;
+    gap: 32px;
 }
 
-.desktop-nav a {
+.desktop-nav .nav-link {
+    position: relative;
+
     text-decoration: none;
+
     color: var(--heading);
 
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: .8px;
 
-    position: relative;
-    transition: .3s;
+    letter-spacing: 0.2px;
+
+    padding: 30px 0;
+
+    transition: color 0.25s ease;
 }
 
-.desktop-nav a:hover {
+
+/* Hover */
+
+.desktop-nav .nav-link:hover {
     color: var(--secondary);
 }
 
-.desktop-nav a::after {
+
+/* Underline */
+
+.desktop-nav .nav-link::after {
     content: "";
+
     position: absolute;
 
-    left: 0;
-    bottom: -6px;
+    left: 50%;
+    bottom: 20px;
 
-    width: 0%;
+    width: 0;
     height: 2px;
 
     background: var(--secondary);
 
-    transition: .3s;
+    transform: translateX(-50%);
+
+    border-radius: 10px;
+
+    transition: width 0.25s ease;
 }
 
-.desktop-nav a:hover::after {
+
+/* Hover underline */
+
+.desktop-nav .nav-link:hover::after {
     width: 100%;
 }
 
-/* Right Buttons */
+
+/* ACTIVE PAGE */
+
+.desktop-nav .nav-link.active {
+    color: var(--secondary);
+}
+
+.desktop-nav .nav-link.active::after {
+    width: 100%;
+}
+
+
+/* ==========================================
+   DESKTOP ACTION
+========================================== */
 
 .desktop-actions {
     display: flex;
     align-items: center;
-    gap: 18px;
 }
 
-.book-btn {
+.apply-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
     text-decoration: none;
-    color: var(--heading);
+
+    background: var(--secondary);
+    color: #000000;
+
+    padding: 12px 24px;
 
     font-size: 14px;
     font-weight: 700;
 
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
+    border-radius: 5px;
 
-.apply-btn {
-    text-decoration: none;
-
-    background: var(--secondary);
-    color: #000;
-
-    padding: 15px 30px;
-
-    font-weight: 700;
-
-    border-radius: 4px;
-
-    transition: .3s;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .apply-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+
+    box-shadow:
+        0 7px 18px rgba(0, 0, 0, 0.12);
 }
 
-/* Mobile Button */
+
+/* ==========================================
+   MOBILE TOGGLE
+========================================== */
 
 .mobile-toggle {
     display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px;
+
     border: none;
-    background: none;
+    background: transparent;
+
+    color: var(--heading);
+
     cursor: pointer;
 }
 
-/* Mobile Menu */
+
+/* ==========================================
+   MOBILE MENU
+========================================== */
 
 .mobile-menu {
-
     position: absolute;
 
-    top: 90px;
+    top: 82px;
     left: 0;
 
     width: 100%;
 
-    background: white;
+    background: #ffffff;
 
     display: flex;
     flex-direction: column;
 
     max-height: 0;
+
     overflow: hidden;
 
-    transition: .35s ease;
+    transition: max-height 0.35s ease;
 }
 
 .mobile-menu.active {
     max-height: 700px;
-    padding: 20px 0;
-    box-shadow: 0 15px 30px rgba(0,0,0,.08);
+
+    padding: 12px 0 20px;
+
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, 0.08);
 }
 
-.mobile-menu a {
 
-    padding: 16px 8%;
+/* Mobile links */
+
+.mobile-menu .mobile-nav-link {
+    position: relative;
+
+    padding: 15px 8%;
 
     text-decoration: none;
 
     color: var(--heading);
 
+    font-size: 14px;
     font-weight: 600;
 
-    text-transform: uppercase;
+    letter-spacing: 0.2px;
 
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #eeeeee;
+
+    transition:
+        color 0.25s ease,
+        background 0.25s ease;
 }
 
-.book-btn-mobile {
-    color: var(--heading);
+
+/* Mobile hover */
+
+.mobile-menu .mobile-nav-link:hover {
+    color: var(--secondary);
+
+    background: #fafafa;
 }
+
+
+/* Mobile active page */
+
+.mobile-menu .mobile-nav-link.active {
+    color: var(--secondary);
+
+    background: rgba(255, 193, 7, 0.06);
+}
+
+
+/* Active indicator */
+
+.mobile-menu .mobile-nav-link.active::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 3px;
+    height: 100%;
+
+    background: var(--secondary);
+}
+
+
+/* ==========================================
+   MOBILE APPLY BUTTON
+========================================== */
 
 .apply-btn-mobile {
-
-    margin: 20px 8%;
+    margin: 20px 8% 0;
 
     text-align: center;
 
+    text-decoration: none;
+
     background: var(--secondary);
+    color: #000000;
 
-    color: black;
-
-    padding: 16px;
+    padding: 14px 20px;
 
     border-radius: 5px;
 
+    font-size: 14px;
     font-weight: 700;
-
-    border: none;
 }
 
-/* ========================== */
-/* Responsive */
-/* ========================== */
 
-@media (max-width:1200px){
+/* ==========================================
+   RESPONSIVE
+========================================== */
 
-    .desktop-nav{
-        gap:20px;
+@media (max-width: 1200px) {
+
+    .desktop-nav {
+        gap: 24px;
     }
 
 }
 
-@media (max-width:992px){
+
+@media (max-width: 992px) {
 
     .desktop-nav,
-    .desktop-actions{
-
-        display:none;
+    .desktop-actions {
+        display: none;
     }
 
-    .mobile-toggle{
-
-        display:block;
+    .mobile-toggle {
+        display: flex;
     }
 
-    .navbar-container{
-
-        height:75px;
+    .navbar-container {
+        height: 72px;
     }
 
-    .logo img{
-
-        height:45px;
+    .logo img {
+        height: 44px;
     }
 
-    .mobile-menu{
-
-        top:75px;
+    .mobile-menu {
+        top: 72px;
     }
 
 }

@@ -1,16 +1,17 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import { NavLink } from "react-router-dom";
 import "./Navbar.css";
 
 import logo from "../../assets/logos/logo.png";
 
 const navLinks = [
-  { title: "Home", href: "/" },
-  { title: "About", href: "/about" },
-  { title: "Courses", href: "/courses" },
-  { title: "Scholarship", href: "/scholarship" },
-  // { title: "Blog", href: "#" },
-  { title: "Contact", href: "/contact" },
+  { title: "HOME", path: "/" },
+  { title: "ABOUT", path: "/about" },
+  { title: "COURSES", path: "/courses" },
+  { title: "SCHOLARSHIP", path: "/scholarship" },
+  { title: "GALLERY", path: "/gallery" },
+  { title: "CONTACT", path: "/contact" },
 ];
 
 function Navbar() {
@@ -32,25 +33,31 @@ function Navbar() {
       <div className="container navbar-container">
 
         {/* Logo */}
-        <a href="/" className="logo">
+        <NavLink to="/" className="logo">
           <img src={logo} alt="Bees Technologies" />
-        </a>
+        </NavLink>
 
         {/* Desktop Navigation */}
         <nav className="desktop-nav">
           {navLinks.map((link) => (
-            <a key={link.title} href={link.href}>
+            <NavLink
+              key={link.title}
+              to={link.path}
+              end={link.path === "/"}
+              className={({ isActive }) =>
+                isActive ? "nav-link active" : "nav-link"
+              }
+            >
               {link.title}
-            </a>
+            </NavLink>
           ))}
         </nav>
 
-        {/* Desktop Buttons */}
+        {/* Desktop CTA */}
         <div className="desktop-actions">
-
-          <a href="/scholarship" className="apply-btn">
+          <NavLink to="/scholarship" className="apply-btn">
             Apply Now
-          </a>
+          </NavLink>
         </div>
 
         {/* Mobile Toggle */}
@@ -58,27 +65,35 @@ function Navbar() {
           className="mobile-toggle"
           onClick={() => setMobileMenu(!mobileMenu)}
           aria-label="Toggle Menu"
+          aria-expanded={mobileMenu}
         >
-          {mobileMenu ? <X size={28} /> : <Menu size={28} />}
+          {mobileMenu ? <X size={27} /> : <Menu size={27} />}
         </button>
-
       </div>
 
       {/* Mobile Menu */}
       <div className={`mobile-menu ${mobileMenu ? "active" : ""}`}>
         {navLinks.map((link) => (
-          <a
+          <NavLink
             key={link.title}
-            href={link.href}
+            to={link.path}
+            end={link.path === "/"}
+            className={({ isActive }) =>
+              isActive ? "mobile-nav-link active" : "mobile-nav-link"
+            }
             onClick={() => setMobileMenu(false)}
           >
             {link.title}
-          </a>
+          </NavLink>
         ))}
 
-        <a href="/scholarship" className="apply-btn-mobile">
+        <NavLink
+          to="/scholarship"
+          className="apply-btn-mobile"
+          onClick={() => setMobileMenu(false)}
+        >
           Apply Now
-        </a>
+        </NavLink>
       </div>
     </header>
   );

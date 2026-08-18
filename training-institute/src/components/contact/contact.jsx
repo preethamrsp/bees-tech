@@ -54,7 +54,7 @@ ${form.message}
 
 Please contact me. Thank you.`;
 
-    const url = `https://wa.me/918217703077?text=${encodeURIComponent(
+    const url = `https://wa.me/919886667060?text=${encodeURIComponent(
       whatsappMessage
     )}`;
 
@@ -89,7 +89,7 @@ Please contact me. Thank you.`;
               <Phone />
               <div>
                 <small>Phone</small>
-                <h4>+91 8217703077</h4>
+                <h4>+91 98866 67060</h4>
               </div>
             </div>
 
@@ -97,7 +97,7 @@ Please contact me. Thank you.`;
               <MessageCircle />
               <div>
                 <small>WhatsApp</small>
-                <h4>+91 8217703077</h4>
+                <h4>+91 98866 67060</h4>
               </div>
             </div>
 
@@ -105,7 +105,7 @@ Please contact me. Thank you.`;
               <Mail />
               <div>
                 <small>Email</small>
-                <h4>contact@beestechnologies.edu</h4>
+                <h4>admin@beestechnologies.in</h4>
               </div>
             </div>
 
@@ -113,7 +113,7 @@ Please contact me. Thank you.`;
               <MapPin />
               <div>
                 <small>Visit</small>
-                <h4>Bangalore, Karnataka</h4>
+                <h4>9th Main Rd, opposite to Zudio, Jayanagar 3rd Block, Jayanagar, Bengaluru, Karnataka 560011</h4>
               </div>
             </div>
 

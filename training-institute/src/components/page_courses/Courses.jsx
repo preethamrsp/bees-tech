@@ -1,7 +1,16 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+
 import "./Courses.css";
 import courses from "./coursesData";
-import { Search, ArrowUpRight } from "lucide-react";
+
+import {
+  Search,
+  ArrowUpRight,
+  Clock3,
+  BriefcaseBusiness,
+} from "lucide-react";
+
 
 const categories = [
   "All",
@@ -14,92 +23,148 @@ const categories = [
   "Career",
 ];
 
+
 function Courses() {
+
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
 
+
+  /* ==========================================
+     FILTER COURSES
+  ========================================== */
+
   const filteredCourses = useMemo(() => {
+
+    const query = search.trim().toLowerCase();
+
     return courses.filter((course) => {
+
       const matchesCategory =
         activeCategory === "All" ||
         course.category === activeCategory;
 
+
       const matchesSearch =
-        course.title.toLowerCase().includes(search.toLowerCase()) ||
-        course.outcome.toLowerCase().includes(search.toLowerCase());
+        !query ||
+        course.title.toLowerCase().includes(query) ||
+        course.outcome.toLowerCase().includes(query) ||
+        course.category.toLowerCase().includes(query);
+
 
       return matchesCategory && matchesSearch;
+
     });
+
   }, [activeCategory, search]);
 
+
+  /* ==========================================
+     RESET FILTERS
+  ========================================== */
+
+  const resetFilters = () => {
+
+    setActiveCategory("All");
+    setSearch("");
+
+  };
+
+
   return (
-    <section className="courses-page">
-      {/* =========================
-            HERO
-      ========================= */}
+    <main className="programs-page">
 
-      <section className="courses-hero">
-        <div className="container">
 
-          <span className="section-tag">
-            PROGRAMS
+      {/* ======================================
+          HERO
+      ====================================== */}
+
+      <section className="programs-hero">
+
+        <div className="container programs-hero-container">
+
+          <span className="programs-tag">
+            Our Programs
           </span>
 
+
           <h1>
-            Career-defining
+            Career-Defining
             <br />
-            programs.
+            <span>Programs.</span>
           </h1>
 
+
           <p>
-            Choose from 30+ industry-aligned programs across AI,
-            Software, Cloud, Cyber Security, Emerging Technologies,
-            Languages and Career Development.
+            Explore industry-aligned programs across AI,
+            software development, cloud, cyber security,
+            emerging technologies, languages and career
+            development.
           </p>
 
         </div>
+
       </section>
 
-      {/* =========================
-            FILTER BAR
-      ========================= */}
 
-      <section className="filter-section">
 
-        <div className="container filter-wrapper">
+      {/* ======================================
+          FILTER
+      ====================================== */}
 
-          <div className="search-box">
+      <section className="programs-filter-section">
 
-            <Search size={18} />
+        <div className="container programs-filter-wrapper">
+
+
+          {/* Search */}
+
+          <div className="programs-search">
+
+            <Search size={16} />
 
             <input
-              type="text"
+              type="search"
               placeholder="Search programs..."
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) =>
+                setSearch(e.target.value)
+              }
+              aria-label="Search programs"
             />
 
           </div>
 
-          <div className="category-list">
 
-            {categories.map((category) => (
 
-              <button
-                key={category}
-                className={
-                  activeCategory === category
-                    ? "active"
-                    : ""
-                }
-                onClick={() =>
-                  setActiveCategory(category)
-                }
-              >
-                {category.toUpperCase()}
-              </button>
+          {/* Categories */}
 
-            ))}
+          <div className="programs-categories">
+
+            {categories.map((category) => {
+
+              const isActive =
+                activeCategory === category;
+
+              return (
+
+                <button
+                  type="button"
+                  key={category}
+                  className={
+                    isActive ? "active" : ""
+                  }
+                  onClick={() =>
+                    setActiveCategory(category)
+                  }
+                  aria-pressed={isActive}
+                >
+                  {category}
+                </button>
+
+              );
+
+            })}
 
           </div>
 
@@ -107,94 +172,204 @@ function Courses() {
 
       </section>
 
-      {/* =========================
-            COURSES
-      ========================= */}
 
-      <section className="courses-grid-section">
+
+      {/* ======================================
+          PROGRAMS
+      ====================================== */}
+
+      <section className="programs-list-section">
 
         <div className="container">
 
-          <div className="course-count">
-            {filteredCourses.length} Programs
+
+          {/* Results Header */}
+
+          <div className="programs-results-header">
+
+            <p>
+              <strong>
+                {filteredCourses.length}
+              </strong>
+
+              {filteredCourses.length === 1
+                ? " program found"
+                : " programs found"}
+            </p>
+
+
+            {(search || activeCategory !== "All") && (
+
+              <button
+                type="button"
+                onClick={resetFilters}
+              >
+                Clear filters
+              </button>
+
+            )}
+
           </div>
 
-          <div className="courses-grid">
 
-            {filteredCourses.map((course) => (
 
-              <div
-                className="course-card"
-                key={course.id}
-              >
-                <div className="course-top">
+          {/* Course Grid */}
 
-                  <span className="course-id">
-                    {course.id}
-                  </span>
+          {filteredCourses.length > 0 ? (
 
-                  <span className="course-category">
-                    {course.category}
-                  </span>
+            <div className="programs-grid">
 
-                </div>
+              {filteredCourses.map((course) => (
 
-                <h3>{course.title}</h3>
+                <article
+                  className="program-card"
+                  key={course.id}
+                >
 
-                <div className="course-details">
 
-                  <div>
+                  {/* Card Top */}
 
-                    <small>Duration</small>
+                  <div className="program-card-top">
 
-                    <strong>
-                      {course.duration}
-                    </strong>
+                    <span className="program-id">
+                      {course.id}
+                    </span>
+
+                    <span className="program-category">
+                      {course.category}
+                    </span>
 
                   </div>
 
-                  <div>
 
-                    <small>Outcome</small>
 
-                    <strong>
-                      {course.outcome}
-                    </strong>
+                  {/* Title */}
+
+                  <h2>
+                    {course.title}
+                  </h2>
+
+
+
+                  {/* Details */}
+
+                  <div className="program-details">
+
+
+                    <div className="program-detail">
+
+                      <div className="program-detail-icon">
+                        <Clock3 size={14} />
+                      </div>
+
+
+                      <div>
+
+                        <span>
+                          Duration
+                        </span>
+
+                        <strong>
+                          {course.duration}
+                        </strong>
+
+                      </div>
+
+                    </div>
+
+
+
+                    <div className="program-detail">
+
+                      <div className="program-detail-icon">
+                        <BriefcaseBusiness size={14} />
+                      </div>
+
+
+                      <div>
+
+                        <span>
+                          Career Outcome
+                        </span>
+
+                        <strong>
+                          {course.outcome}
+                        </strong>
+
+                      </div>
+
+                    </div>
+
 
                   </div>
 
-                </div>
 
-                <div className="course-footer">
 
-                  <span className="salary">
-                    {course.salary}
-                  </span>
+                  {/* Footer */}
 
-                  <button className="enquire-btn">
-                    ENQUIRE
+                  <div className="program-card-footer">
 
-                    <ArrowUpRight size={16} />
 
-                  </button>
+                    <div className="program-salary">
 
-                </div>
+                      <span>
+                        Expected Salary
+                      </span>
 
+                      <strong>
+                        {course.salary}
+                      </strong>
+
+                    </div>
+
+
+
+                    <Link
+                      to="/contact"
+                      className="program-enquire"
+                    >
+                      Enquire
+
+                      <ArrowUpRight size={15} />
+                    </Link>
+
+
+                  </div>
+
+
+                </article>
+
+              ))}
+
+            </div>
+
+          ) : (
+
+            /* ==================================
+               EMPTY STATE
+            ================================== */
+
+            <div className="programs-empty">
+
+              <div className="programs-empty-icon">
+                <Search size={20} />
               </div>
 
-            ))}
-
-          </div>
-
-          {filteredCourses.length === 0 && (
-
-            <div className="no-course">
-
-              <h3>No courses found.</h3>
+              <h2>
+                No programs found
+              </h2>
 
               <p>
-                Try another keyword or category.
+                Try another search term or select a
+                different category.
               </p>
+
+              <button
+                type="button"
+                onClick={resetFilters}
+              >
+                View All Programs
+              </button>
 
             </div>
 
@@ -204,8 +379,10 @@ function Courses() {
 
       </section>
 
-    </section>
+
+    </main>
   );
 }
+
 
 export default Courses;

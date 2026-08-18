@@ -1,7 +1,9 @@
 import "./PlacementStats.css";
+import { Link } from "react-router-dom";
+
 import {
   Users,
-  Briefcase,
+  BriefcaseBusiness,
   Building2,
   TrendingUp,
   ArrowRight,
@@ -9,75 +11,122 @@ import {
 
 const stats = [
   {
-    icon: <Users size={42} />,
+    icon: Users,
     number: "10,000+",
     title: "Students Trained",
-    description: "Successfully trained across multiple domains.",
+    description:
+      "Successfully trained across multiple career domains.",
   },
   {
-    icon: <Briefcase size={42} />,
+    icon: BriefcaseBusiness,
     number: "95%",
     title: "Placement Rate",
-    description: "Students placed in top companies.",
+    description:
+      "Students placed across growing and leading companies.",
   },
   {
-    icon: <Building2 size={42} />,
+    icon: Building2,
     number: "500+",
     title: "Hiring Partners",
-    description: "Trusted by startups and global enterprises.",
+    description:
+      "Connections across startups and global enterprises.",
   },
   {
-    icon: <TrendingUp size={42} />,
+    icon: TrendingUp,
     number: "₹18 LPA",
     title: "Highest Package",
-    description: "Top salary offered to our graduates.",
+    description:
+      "Highest salary package secured by our graduates.",
   },
 ];
 
 export default function PlacementStats() {
   return (
     <section className="placement-section">
+
       <div className="container">
 
-        <span className="placement-tag">
-          PLACEMENT SUCCESS
-        </span>
+        {/* Header */}
+        <div className="placement-header">
 
-        <h2>
-          Placement Statistics
-        </h2>
+          <span className="placement-tag">
+            Placement Success
+          </span>
 
-        <p className="placement-description">
-          Our students are building successful careers with
-          India's leading startups and global companies.
-        </p>
+          <h2>
+            Outcomes That Speak for Themselves
+          </h2>
 
-        <div className="placement-grid">
-          {stats.map((item, index) => (
-            <div className="placement-card" key={index}>
+          <p>
+            Our learners are building successful careers
+            with startups, growing businesses and leading
+            global companies.
+          </p>
 
-              <div className="placement-icon">
-                {item.icon}
-              </div>
-
-              <h3>{item.number}</h3>
-
-              <h4>{item.title}</h4>
-
-              <p>{item.description}</p>
-
-            </div>
-          ))}
         </div>
 
+        {/* Statistics */}
+        <div className="placement-grid">
+
+          {stats.map((item) => {
+
+            const Icon = item.icon;
+
+            return (
+              <div
+                className="placement-card"
+                key={item.title}
+              >
+
+                <div className="placement-icon">
+                  <Icon size={22} />
+                </div>
+
+                <h3>
+                  {item.number}
+                </h3>
+
+                <h4>
+                  {item.title}
+                </h4>
+
+                <p>
+                  {item.description}
+                </p>
+
+              </div>
+            );
+          })}
+
+        </div>
+
+        {/* CTA */}
         <div className="placement-cta">
-          <button>
-            Start Your Career
-            <ArrowRight size={18} />
-          </button>
+
+          <div className="placement-cta-text">
+
+            <strong>
+              Ready to build your career?
+            </strong>
+
+            <span>
+              Start learning skills companies are hiring for.
+            </span>
+
+          </div>
+
+          <Link
+            to="/courses"
+            className="placement-btn"
+          >
+            Explore Courses
+            <ArrowRight size={16} />
+          </Link>
+
         </div>
 
       </div>
+
     </section>
   );
 }

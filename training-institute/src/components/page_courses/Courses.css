@@ -1,280 +1,884 @@
 /* ==========================================
-   COURSES PAGE
+   COURSES / PROGRAMS PAGE
 ========================================== */
 
-.courses-page {
-  background: #fff;
+.programs-page {
+  width: 100%;
+  background: #ffffff; 
+  color: #2e2e2e;
 }
 
-.courses-page .container {
-  max-width: 1280px;
-  margin: auto;
-  padding: 0 20px;
-}
 
 /* ==========================================
-   HERO
+   COMMON CONTAINER
 ========================================== */
 
-.courses-hero {
-  padding: 110px 0 90px;
-  background: #fafafa;
+.programs-page .container {
+  width: min(1200px, 92%);
+
+  margin: 0 auto;
+
+
+
+  box-sizing: border-box;
 }
 
-.courses-page .section-tag {
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.programs-hero {
+  position: relative;
+
+  padding: 30px 0 30px;
+
+  background: #f7f8fa;
+
+  overflow: hidden;
+}
+
+
+/* Decorative background circle */
+
+.programs-hero::after {
+  content: "";
+
+  position: absolute;
+
+  width: 340px;
+  height: 340px;
+
+  top: -190px;
+  right: -80px;
+
+  border: 1px solid rgba(244, 197, 66, 0.25);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+
+.programs-hero-container {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* ==========================================
+   HERO TAG
+========================================== */
+
+.programs-tag {
   display: inline-block;
-  font-size: 12px;
+
+  margin-bottom: 14px;
+
+  color: #b88908;
+
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 4px;
-  color: #F4C542;
-  margin-bottom: 18px;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
 }
 
-.courses-hero h1 {
-  font-size: 74px;
-  line-height: 1.05;
-  font-weight: 800;
-  color: #2E2E2E;
-  margin-bottom: 28px;
-}
-
-.courses-hero p {
-  max-width: 700px;
-  color: #666;
-  font-size: 22px;
-  line-height: 1.8;
-}
 
 /* ==========================================
-   FILTER BAR
+   HERO TITLE
 ========================================== */
 
-.filter-section {
-  border-top: 1px solid #ececec;
-  border-bottom: 1px solid #ececec;
-  background: #fff;
+.programs-hero h1 {
+  max-width: 760px;
+
+  margin: 0 0 22px;
+
+  color: #2e2e2e;
+
+  font-size: 52px;
+  font-weight: 800;
+
+  line-height: 1.08;
+
+  letter-spacing: -1px;
 }
 
-.filter-wrapper {
-  padding: 32px 0;
+
+.programs-hero h1 span {
+  color: #f4c542;
+}
+
+
+/* ==========================================
+   HERO DESCRIPTION
+========================================== */
+
+.programs-hero p {
+  max-width: 700px;
+
+  margin: 0;
+
+  color: #666666;
+
+  font-size: 16px;
+
+  line-height: 1.75;
+}
+
+
+/* ==========================================
+   FILTER SECTION
+========================================== */
+
+.programs-filter-section {
+  position: relative;
+
+  z-index: 20;
+
+  width: 100%;
+
+  height: auto !important;
+  min-height: 0 !important;
+
+  padding: 0;
+
+  background: #ffffff;
+
+  border-top: 1px solid #e9e9e9;
+  border-bottom: 1px solid #e9e9e9;
+}
+
+
+/* ==========================================
+   FILTER WRAPPER
+========================================== */
+
+.programs-filter-wrapper {
   display: flex;
+
   align-items: center;
-  gap: 40px;
+
+  gap: 24px;
+
+  height: auto !important;
+  min-height: 0 !important;
+
+  padding-top: 20px !important;
+  padding-bottom: 20px !important;
 }
 
-/* Search */
 
-.search-box {
-  width: 330px;
-  height: 54px;
+/* ==========================================
+   SEARCH
+========================================== */
+
+.programs-search {
+  width: 280px;
+  height: 44px;
+
+  flex-shrink: 0;
+
   display: flex;
+
   align-items: center;
-  gap: 12px;
-  border: 1px solid #d9d9d9;
-  padding: 0 16px;
-}
 
-.search-box svg {
-  color: #888;
-}
-
-.search-box input {
-  flex: 1;
-  border: none;
-  outline: none;
-  font-size: 15px;
-  background: transparent;
-}
-
-.search-box input::placeholder {
-  color: #999;
-}
-
-/* Categories */
-
-.category-list {
-  display: flex;
   gap: 10px;
+
+  padding: 0 14px;
+
+  background: #ffffff;
+
+  border: 1px solid #dddddd;
+
+  border-radius: 6px;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+.programs-search:hover {
+  border-color: #c9c9c9;
+}
+
+
+.programs-search:focus-within {
+  border-color: #f4c542;
+
+  box-shadow:
+    0 0 0 3px rgba(244, 197, 66, 0.12);
+}
+
+
+.programs-search svg {
+  flex-shrink: 0;
+
+  color: #888888;
+}
+
+
+.programs-search input {
+  width: 100%;
+
+  padding: 0;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  color: #2e2e2e;
+
+  font-family: inherit;
+
+  font-size: 14px;
+  font-weight: 400;
+}
+
+
+.programs-search input::placeholder {
+  color: #999999;
+}
+
+
+.programs-search input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+
+/* ==========================================
+   CATEGORY FILTERS
+========================================== */
+
+.programs-categories {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
   flex-wrap: wrap;
 }
 
-.category-list button {
-  height: 46px;
-  padding: 0 18px;
-  border: 1px solid #d8d8d8;
-  background: white;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  transition: .3s;
-}
 
-.category-list button:hover {
-  background: #2E2E2E;
-  color: white;
-  border-color: #2E2E2E;
-}
+.programs-categories button {
+  min-height: 36px;
 
-.category-list button.active {
-  background: #2E2E2E;
-  color: white;
-  border-color: #2E2E2E;
-}
+  padding: 0 13px;
 
-/* ==========================================
-   COURSES
-========================================== */
+  border: 1px solid transparent;
 
-.courses-grid-section {
-  padding: 70px 0 100px;
-}
+  border-radius: 5px;
 
-.course-count {
-  font-size: 15px;
-  color: #999;
-  margin-bottom: 40px;
-}
-
-.courses-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid #ececec;
-  border-left: 1px solid #ececec;
-}
-
-/* ==========================================
-   CARD
-========================================== */
-
-.course-card {
-  padding: 30px;
-  border-right: 1px solid #ececec;
-  border-bottom: 1px solid #ececec;
-  transition: .35s;
-  background: white;
-}
-
-.course-card:hover {
-  background: #fafafa;
-}
-
-.course-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 35px;
-}
-
-.course-id {
-  color: #9b9b9b;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-.course-category {
-  background: #FFF5D7;
-  color: #2E2E2E;
-  padding: 7px 14px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.course-card h3 {
-  font-size: 34px;
-  line-height: 1.2;
-  color: #2E2E2E;
-  margin-bottom: 35px;
-  min-height: 90px;
-}
-
-/* ==========================================
-   DETAILS
-========================================== */
-
-.course-details {
-  display: flex;
-  justify-content: space-between;
-  padding: 22px 0;
-  border-top: 1px solid #ececec;
-  border-bottom: 1px solid #ececec;
-}
-
-.course-details small {
-  display: block;
-  color: #999;
-  text-transform: uppercase;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 8px;
-}
-
-.course-details strong {
-  color: #2E2E2E;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-/* ==========================================
-   FOOTER
-========================================== */
-
-.course-footer {
-  margin-top: 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.salary {
-  color: #16A34A;
-  font-weight: 700;
-  font-size: 18px;
-}
-
-.enquire-btn {
-  border: none;
   background: transparent;
+
+  color: #666666;
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
   cursor: pointer;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #2E2E2E;
-  transition: .3s;
+
+  white-space: nowrap;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
 }
 
-.enquire-btn:hover {
-  color: #F4C542;
+
+.programs-categories button:hover {
+  background: #f4f4f4;
+
+  color: #2e2e2e;
 }
 
-.enquire-btn svg {
-  transition: .3s;
+
+.programs-categories button.active {
+  background: #2e2e2e;
+
+  color: #ffffff;
+
+  border-color: #2e2e2e;
 }
 
-.enquire-btn:hover svg {
-  transform: translate(4px, -4px);
-}
 
 /* ==========================================
-   EMPTY
+   PROGRAMS LIST SECTION
 ========================================== */
 
-.no-course {
-  padding: 100px 0;
+.programs-list-section {
+  width: 100%;
+
+  min-height: 0;
+
+  padding: 38px 0 85px;
+
+  background: #ffffff;
+}
+
+
+/* ==========================================
+   RESULTS HEADER
+========================================== */
+
+.programs-results-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  min-height: 0;
+
+  margin-bottom: 22px;
+}
+
+
+.programs-results-header p {
+  margin: 0;
+
+  color: #888888;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+
+.programs-results-header p strong {
+  color: #2e2e2e;
+
+  font-size: 14px;
+
+  font-weight: 700;
+}
+
+
+/* Clear filter */
+
+.programs-results-header button {
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #777777;
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  text-decoration: underline;
+
+  text-underline-offset: 4px;
+
+  transition: color 0.25s ease;
+}
+
+
+.programs-results-header button:hover {
+  color: #b88908;
+}
+
+
+/* ==========================================
+   PROGRAM GRID
+========================================== */
+
+.programs-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  width: 100%;
+
+  border-top: 1px solid #e6e6e6;
+
+  border-left: 1px solid #e6e6e6;
+}
+
+
+/* ==========================================
+   PROGRAM CARD
+========================================== */
+
+.program-card {
+  position: relative;
+
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  padding: 28px;
+
+  background: #ffffff;
+
+  border-right: 1px solid #e6e6e6;
+
+  border-bottom: 1px solid #e6e6e6;
+
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+.program-card:hover {
+  z-index: 2;
+
+  background: #fafafa;
+
+  box-shadow:
+    inset 0 3px 0 #f4c542;
+}
+
+
+/* ==========================================
+   CARD TOP
+========================================== */
+
+.program-card-top {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 24px;
+}
+
+
+/* ==========================================
+   PROGRAM ID
+========================================== */
+
+.program-id {
+  color: #aaaaaa;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 1.2px;
+}
+
+
+/* ==========================================
+   PROGRAM CATEGORY
+========================================== */
+
+.program-category {
+  display: inline-block;
+
+  max-width: 160px;
+
+  padding: 6px 10px;
+
+  overflow: hidden;
+
+  background: #fff7dc;
+
+  color: #8d6907;
+
+  border-radius: 4px;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  line-height: 1.3;
+
+  letter-spacing: 0.3px;
+
+  white-space: nowrap;
+
+  text-overflow: ellipsis;
+}
+
+
+/* ==========================================
+   PROGRAM TITLE
+========================================== */
+
+.program-card > h2 {
+  min-height: 58px;
+
+  margin: 0 0 24px;
+
+  color: #2e2e2e;
+
+  font-size: 23px;
+
+  font-weight: 700;
+
+  line-height: 1.3;
+
+  letter-spacing: -0.3px;
+}
+
+
+/* ==========================================
+   PROGRAM DETAILS
+========================================== */
+
+.program-details {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+
+  padding: 18px 0;
+
+  border-top: 1px solid #ececec;
+
+  border-bottom: 1px solid #ececec;
+}
+
+
+/* ==========================================
+   INDIVIDUAL DETAIL
+========================================== */
+
+.program-detail {
+  min-width: 0;
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 9px;
+}
+
+
+/* ==========================================
+   DETAIL ICON
+========================================== */
+
+.program-detail-icon {
+  width: 28px;
+  height: 28px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: #f5f5f5;
+
+  color: #777777;
+
+  border-radius: 5px;
+}
+
+
+/* ==========================================
+   DETAIL LABEL
+========================================== */
+
+.program-detail span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #999999;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.7px;
+
+  text-transform: uppercase;
+}
+
+
+/* ==========================================
+   DETAIL VALUE
+========================================== */
+
+.program-detail strong {
+  display: block;
+
+  color: #3a3a3a;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  line-height: 1.45;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   CARD FOOTER
+========================================== */
+
+.program-card-footer {
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-top: auto;
+
+  padding-top: 20px;
+}
+
+
+/* ==========================================
+   SALARY
+========================================== */
+
+.program-salary {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+}
+
+
+.program-salary span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #999999;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.7px;
+
+  text-transform: uppercase;
+}
+
+
+.program-salary strong {
+  display: block;
+
+  color: #16803d;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  line-height: 1.3;
+}
+
+
+/* ==========================================
+   ENQUIRE LINK
+========================================== */
+
+.program-enquire {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  padding-bottom: 3px;
+
+  color: #2e2e2e;
+
+  border-bottom: 1px solid #bbbbbb;
+
+  text-decoration: none;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.4px;
+
+  text-transform: uppercase;
+
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    gap 0.25s ease;
+}
+
+
+.program-enquire svg {
+  flex-shrink: 0;
+
+  transition: transform 0.25s ease;
+}
+
+
+.program-enquire:hover {
+  gap: 8px;
+
+  color: #a77c08;
+
+  border-color: #f4c542;
+}
+
+
+.program-enquire:hover svg {
+  transform: translate(2px, -2px);
+}
+
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.programs-empty {
+  max-width: 440px;
+
+  margin: 50px auto;
+
+  padding: 45px 25px;
+
   text-align: center;
 }
 
-.no-course h3 {
-  font-size: 34px;
-  color: #2E2E2E;
-  margin-bottom: 12px;
+
+.programs-empty-icon {
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  margin: 0 auto 16px;
+
+  background: #fff8e5;
+
+  color: #a77c08;
+
+  border-radius: 50%;
 }
 
-.no-course p {
-  color: #666;
+
+.programs-empty h2 {
+  margin: 0 0 9px;
+
+  color: #2e2e2e;
+
+  font-size: 22px;
+
+  font-weight: 700;
 }
+
+
+.programs-empty p {
+  margin: 0 0 22px;
+
+  color: #777777;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+.programs-empty button {
+  min-height: 42px;
+
+  padding: 0 18px;
+
+  background: #2e2e2e;
+
+  color: #ffffff;
+
+  border: none;
+
+  border-radius: 5px;
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+.programs-empty button:hover {
+  background: #f4c542;
+
+  color: #2e2e2e;
+
+  transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   LARGE TABLET
+========================================== */
+
+@media (max-width: 1100px) {
+
+  .programs-filter-wrapper {
+    gap: 18px;
+  }
+
+
+  .programs-search {
+    width: 240px;
+  }
+
+
+  .programs-categories {
+    gap: 4px;
+  }
+
+
+  .programs-categories button {
+    padding: 0 10px;
+
+    font-size: 11px;
+  }
+
+}
+
 
 /* ==========================================
    TABLET
@@ -282,32 +886,86 @@
 
 @media (max-width: 992px) {
 
-.filter-wrapper {
-  flex-direction: column;
-  align-items: flex-start;
+  .programs-page .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+
+  /* HERO */
+
+  .programs-hero {
+    padding: 65px 0 70px;
+  }
+
+
+  .programs-hero h1 {
+    font-size: 44px;
+  }
+
+
+  .programs-hero p {
+    font-size: 15px;
+  }
+
+
+  /* FILTER */
+
+  .programs-filter-wrapper {
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 12px;
+
+    padding-top: 16px !important;
+
+    padding-bottom: 16px !important;
+  }
+
+
+  .programs-search {
+    width: 100%;
+  }
+
+
+  .programs-categories {
+    width: 100%;
+
+    flex-wrap: nowrap;
+
+    overflow-x: auto;
+
+    padding-bottom: 3px;
+
+    scrollbar-width: none;
+  }
+
+
+  .programs-categories::-webkit-scrollbar {
+    display: none;
+  }
+
+
+  .programs-categories button {
+    flex-shrink: 0;
+  }
+
+
+  /* GRID */
+
+  .programs-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+
+  .program-card > h2 {
+    min-height: auto;
+  }
+
 }
 
-.search-box {
-  width: 100%;
-}
-
-.courses-grid {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.courses-hero h1 {
-  font-size: 56px;
-}
-
-.courses-hero p {
-  font-size: 18px;
-}
-
-.course-card h3 {
-  font-size: 28px;
-}
-
-}
 
 /* ==========================================
    MOBILE
@@ -315,59 +973,199 @@
 
 @media (max-width: 768px) {
 
-.courses-hero {
-  padding: 80px 0;
+  /* CONTAINER */
+
+  .programs-page .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+
+  /* HERO */
+
+  .programs-hero {
+    padding: 52px 0 58px;
+  }
+
+
+  .programs-tag {
+    margin-bottom: 12px;
+
+    font-size: 10px;
+  }
+
+
+  .programs-hero h1 {
+    margin-bottom: 18px;
+
+    font-size: 36px;
+
+    line-height: 1.1;
+
+    letter-spacing: -0.7px;
+  }
+
+
+  .programs-hero p {
+    max-width: 100%;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+  }
+
+
+  /* FILTER */
+
+  .programs-filter-wrapper {
+    padding-top: 14px !important;
+
+    padding-bottom: 14px !important;
+  }
+
+
+  .programs-search {
+    height: 42px;
+  }
+
+
+  .programs-categories button {
+    min-height: 34px;
+
+    padding: 0 11px;
+
+    font-size: 11px;
+  }
+
+
+  /* LIST */
+
+  .programs-list-section {
+    padding: 32px 0 60px;
+  }
+
+
+  .programs-results-header {
+    margin-bottom: 18px;
+  }
+
+
+  /* GRID */
+
+  .programs-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  /* CARD */
+
+  .program-card {
+    padding: 23px 20px;
+  }
+
+
+  .program-card-top {
+    margin-bottom: 19px;
+  }
+
+
+  .program-card > h2 {
+    min-height: 0;
+
+    margin-bottom: 21px;
+
+    font-size: 21px;
+  }
+
+
+  .program-details {
+    gap: 12px;
+  }
+
+
+  .program-card-footer {
+    padding-top: 18px;
+  }
+
 }
 
-.courses-hero h1 {
-  font-size: 42px;
-}
 
-.courses-hero p {
-  font-size: 17px;
-}
+/* ==========================================
+   SMALL MOBILE
+========================================== */
 
-.category-list {
-  width: 100%;
-  overflow-x: auto;
-  flex-wrap: nowrap;
-  padding-bottom: 10px;
-}
+@media (max-width: 480px) {
 
-.category-list::-webkit-scrollbar {
-  display: none;
-}
+  .programs-page .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
 
-.category-list button {
-  flex-shrink: 0;
-}
 
-.courses-grid {
-  grid-template-columns: 1fr;
-}
+  /* HERO */
 
-.course-card {
-  padding: 25px;
-}
+  .programs-hero {
+    padding: 45px 0 50px;
+  }
 
-.course-card h3 {
-  font-size: 26px;
-  min-height: auto;
-}
 
-.course-details {
-  flex-direction: column;
-  gap: 18px;
-}
+  .programs-hero h1 {
+    font-size: 32px;
+  }
 
-.course-footer {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 15px;
-}
 
-.salary {
-  font-size: 20px;
-}
+  .programs-hero p {
+    font-size: 13px;
+  }
+
+
+  /* DETAILS */
+
+  .program-details {
+    grid-template-columns: 1fr;
+
+    gap: 0;
+  }
+
+
+  .program-detail {
+    padding: 12px 0;
+  }
+
+
+  .program-detail:first-child {
+    padding-top: 0;
+  }
+
+
+  .program-detail:last-child {
+    padding-bottom: 0;
+
+    border-top: 1px solid #eeeeee;
+  }
+
+
+  /* FOOTER */
+
+  .program-card-footer {
+    align-items: center;
+  }
+
+
+  .program-salary strong {
+    font-size: 15px;
+  }
+
+
+  .program-enquire {
+    font-size: 10px;
+  }
+
+
+  /* EMPTY */
+
+  .programs-empty {
+    padding: 35px 15px;
+  }
 
 }

@@ -1,5 +1,7 @@
 import "./AboutUs.css";
 
+import { Link } from "react-router-dom";
+
 import {
   Target,
   Lightbulb,
@@ -13,147 +15,307 @@ import {
   ArrowRight,
 } from "lucide-react";
 
+
 const values = [
   {
-    icon: <Target size={34} />,
+    icon: Target,
     title: "Mission",
-    desc: "Bridge the gap between academic education and global industry demand.",
+    desc: "Bridge the gap between academic education and real-world industry requirements through practical, career-focused learning.",
   },
   {
-    icon: <Lightbulb size={34} />,
+    icon: Lightbulb,
     title: "Vision",
-    desc: "Create globally competitive professionals from every corner of India.",
+    desc: "Build confident, skilled and globally competitive professionals prepared for the careers of tomorrow.",
   },
   {
-    icon: <Heart size={34} />,
+    icon: Heart,
     title: "Values",
-    desc: "Empathy, excellence, transparency, and outcomes for every learner.",
+    desc: "Empathy, excellence, transparency and measurable outcomes guide every learner's journey at BEES.",
   },
 ];
+
 
 const pillars = [
   {
-    icon: <Users size={28} />,
+    icon: Users,
     title: "Industry Experts",
-    desc: "Trainers from Oracle, Amazon, TCS and Google.",
+    desc: "Learn from experienced professionals with practical knowledge of modern industry environments.",
   },
   {
-    icon: <BadgeCheck size={28} />,
-    title: "Outcome Obsessed",
-    desc: "Placement-first learning with measurable career growth.",
+    icon: BadgeCheck,
+    title: "Career Focused",
+    desc: "Training designed around practical skills, interview preparation and career readiness.",
   },
   {
-    icon: <Globe2 size={28} />,
-    title: "Global Standards",
-    desc: "Curriculum benchmarked to international hiring expectations.",
+    icon: Globe2,
+    title: "Industry Standards",
+    desc: "Curriculum aligned with current technologies, tools and modern hiring expectations.",
   },
   {
-    icon: <ShieldCheck size={28} />,
+    icon: ShieldCheck,
     title: "Transparent Fees",
-    desc: "No hidden charges. Flexible payment and scholarship options.",
+    desc: "Clear program pricing with flexible payment and scholarship options for eligible students.",
   },
   {
-    icon: <Sparkles size={28} />,
+    icon: Sparkles,
     title: "Real Projects",
-    desc: "Work on live projects that simulate real company environments.",
+    desc: "Build practical projects that help you understand how skills are applied in real working environments.",
   },
   {
-    icon: <CircleDot size={28} />,
-    title: "1:1 Mentorship",
-    desc: "Dedicated mentor supporting your journey from learning to placement.",
+    icon: CircleDot,
+    title: "Mentorship",
+    desc: "Get guidance throughout your learning journey, from skill development to career preparation.",
   },
 ];
 
+
 function AboutUs() {
+
   return (
-    <section className="about-page">
+    <main className="about-page">
+
+
       {/* =====================================
           HERO
       ===================================== */}
 
       <section className="about-hero">
-        <div className="container">
-          <span className="section-tag">ABOUT BEES</span>
+
+        <div className="container about-hero-container">
+
+          <span className="about-tag">
+            About BEES
+          </span>
+
 
           <h1>
-            An institute built
+            An Institute Built
             <br />
-            around outcomes.
+            Around <span>Outcomes.</span>
           </h1>
 
+
           <p>
-            BEES Technologies Institute exists to transform ambitious learners
-            into globally employable professionals. We combine industry-focused
-            training, real-world projects, expert mentorship, internships, and
-            dedicated placement support to build successful careers.
+            BEES Technologies Institute helps ambitious
+            learners build industry-ready skills through
+            practical training, real-world projects,
+            mentorship and dedicated career support.
           </p>
+
         </div>
+
       </section>
+
+
 
       {/* =====================================
-          MISSION
+          MISSION / VISION / VALUES
       ===================================== */}
 
-      <section className="mission-section">
-        <div className="container mission-grid">
-          {values.map((item, index) => (
-            <div className="mission-card" key={index}>
-              <div className="mission-icon">{item.icon}</div>
+      <section className="about-purpose">
 
-              <h3>{item.title}</h3>
+        <div className="container">
 
-              <p>{item.desc}</p>
-            </div>
-          ))}
+
+          <div className="about-purpose-header">
+
+            <span className="about-tag">
+              What Drives Us
+            </span>
+
+            <h2>
+              Building careers with
+              <br />
+              purpose and direction.
+            </h2>
+
+          </div>
+
+
+          <div className="about-purpose-grid">
+
+            {values.map((item, index) => {
+
+              const Icon = item.icon;
+
+              return (
+
+                <div
+                  className="about-purpose-item"
+                  key={item.title}
+                >
+
+                  <div className="about-purpose-number">
+                    0{index + 1}
+                  </div>
+
+
+                  <div className="about-purpose-icon">
+                    <Icon size={21} />
+                  </div>
+
+
+                  <h3>
+                    {item.title}
+                  </h3>
+
+
+                  <p>
+                    {item.desc}
+                  </p>
+
+                </div>
+
+              );
+
+            })}
+
+          </div>
+
         </div>
+
       </section>
+
+
 
       {/* =====================================
           PILLARS
       ===================================== */}
 
-      <section className="pillars-section">
+      <section className="about-pillars">
+
         <div className="container">
-          <span className="section-tag">OUR PILLARS</span>
 
-          <h2>What makes BEES different.</h2>
 
-          <div className="pillars-grid">
-            {pillars.map((pillar, index) => (
-              <div className="pillar-card" key={index}>
-                <div className="pillar-icon">{pillar.icon}</div>
+          <div className="about-pillars-header">
 
-                <h4>{pillar.title}</h4>
+            <span className="about-tag about-tag-dark">
+              Why BEES
+            </span>
 
-                <p>{pillar.desc}</p>
-              </div>
-            ))}
+
+            <h2>
+              What Makes
+              <br />
+              BEES Different.
+            </h2>
+
+
+            <p>
+              Everything we do is designed to help students
+              move from learning skills to confidently
+              building their careers.
+            </p>
+
           </div>
+
+
+
+          <div className="about-pillars-grid">
+
+            {pillars.map((pillar, index) => {
+
+              const Icon = pillar.icon;
+
+              return (
+
+                <div
+                  className="about-pillar"
+                  key={pillar.title}
+                >
+
+                  <div className="about-pillar-top">
+
+                    <div className="about-pillar-icon">
+                      <Icon size={20} />
+                    </div>
+
+                    <span>
+                      0{index + 1}
+                    </span>
+
+                  </div>
+
+
+                  <h3>
+                    {pillar.title}
+                  </h3>
+
+
+                  <p>
+                    {pillar.desc}
+                  </p>
+
+                </div>
+
+              );
+
+            })}
+
+          </div>
+
         </div>
+
       </section>
+
+
 
       {/* =====================================
           CTA
       ===================================== */}
 
       <section className="about-cta">
-        <div className="container">
-          <h2>Ready to join the next cohort?</h2>
 
-          <div className="cta-buttons">
-            <button className="primary-btn">
-              Browse Programs
-              <ArrowRight size={18} />
-            </button>
+        <div className="container about-cta-container">
 
-            <button className="secondary-btn">
-              Book Counselling
-            </button>
+          <span className="about-tag">
+            Start Your Journey
+          </span>
+
+
+          <h2>
+            Ready to Build Your
+            <br />
+            Career With BEES?
+          </h2>
+
+
+          <p>
+            Explore our industry-focused programs or speak
+            with our team to find the right learning path
+            for your career goals.
+          </p>
+
+
+          <div className="about-cta-actions">
+
+            <Link
+              to="/courses"
+              className="about-primary-btn"
+            >
+              Explore Courses
+
+              <ArrowRight size={16} />
+            </Link>
+
+
+            <Link
+              to="/contact"
+              className="about-secondary-btn"
+            >
+              Talk to Our Team
+            </Link>
+
           </div>
+
         </div>
+
       </section>
-    </section>
+
+
+    </main>
   );
 }
+
 
 export default AboutUs;

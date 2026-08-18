@@ -7,7 +7,8 @@ import PopularCourses from "../components/PopularCourses/PopularCourses";
 import PlacementStats from "../components/PlacementStats/PlacementStats";
 import RecentPlacements from "../components/RecentPlacements/RecentPlacements";
 import FAQ from "../components/FAQ/FAQ";
-import Scholarship from "../components/Scholarship/Scholarship";    
+import Scholarship from "../components/Scholarship/Scholarship";
+import GalleryPreview from "../components/GalleryPreview/GalleryPreview";    
 
 
 function Home() {
@@ -18,9 +19,10 @@ function Home() {
 
 
       {/* Hero Section */}
-        <Counter />   
+        <Counter />  
+        <CareerFinder /> 
         <CompanyLogos />
-        <CareerFinder />
+        <GalleryPreview />
         <PayAfterPlacement />
         <PopularCourses />
         <PlacementStats />

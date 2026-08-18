@@ -2,25 +2,29 @@ import "./RecentPlacements.css";
 
 import {
   GraduationCap,
-  IndianRupee,
   MapPin,
-  ArrowRight,
+  TrendingUp,
 } from "lucide-react";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import { Autoplay, Navigation, Pagination } from "swiper/modules";
+import {
+  Autoplay,
+  Navigation,
+  Pagination,
+} from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
+
+/* Company Logos */
+
 import infosys from "../../assets/logos/infosys.svg";
-import tcs from "../../assets/logos/google.svg";
-import accenture from "../../assets/logos/infosys.svg";
-import wipro from "../../assets/logos/google.svg";
 import google from "../../assets/logos/google.svg";
 import microsoft from "../../assets/logos/microsoft.svg";
+
 
 const placements = [
   {
@@ -36,7 +40,7 @@ const placements = [
     name: "Priya Sharma",
     course: "Data Analytics",
     company: "Accenture",
-    logo: accenture,
+    logo: infosys, // Replace with Accenture logo
     salary: "₹6.8 LPA",
     location: "Hyderabad",
     image: "https://i.pravatar.cc/300?img=32",
@@ -45,7 +49,7 @@ const placements = [
     name: "Arjun Patel",
     course: "AWS & DevOps",
     company: "TCS",
-    logo: tcs,
+    logo: google, // Replace with TCS logo
     salary: "₹8.5 LPA",
     location: "Pune",
     image: "https://i.pravatar.cc/300?img=15",
@@ -54,7 +58,7 @@ const placements = [
     name: "Sneha Reddy",
     course: "UI / UX Design",
     company: "Wipro",
-    logo: wipro,
+    logo: google, // Replace with Wipro logo
     salary: "₹6.4 LPA",
     location: "Chennai",
     image: "https://i.pravatar.cc/300?img=47",
@@ -79,95 +83,194 @@ const placements = [
   },
 ];
 
+
 export default function RecentPlacements() {
   return (
-    <section className="placements-section">
+    <section className="recent-placements-section">
 
       <div className="container">
 
-        <span className="section-tag">
-          RECENT PLACEMENTS
-        </span>
+        {/* Header */}
 
-        <h2>
-          Our Students Are Getting Hired
-        </h2>
+        <div className="recent-placements-header">
 
-        <p className="section-description">
-          Meet some of our successful students who landed
-          their dream jobs.
-        </p>
+          <span className="recent-placements-tag">
+            Recent Placements
+          </span>
+
+          <h2>
+            Our Students Are Getting Hired
+          </h2>
+
+          <p>
+            Meet some of our learners who transformed their
+            skills and started successful careers with leading
+            companies.
+          </p>
+
+        </div>
+
+
+        {/* Slider */}
 
         <Swiper
-          modules={[Autoplay, Navigation, Pagination]}
-          spaceBetween={30}
+          modules={[
+            Autoplay,
+            Navigation,
+            Pagination,
+          ]}
+
+          spaceBetween={18}
+
           slidesPerView={3}
+
           loop={true}
+
+          speed={700}
+
           autoplay={{
-            delay: 3000,
+            delay: 3500,
             disableOnInteraction: false,
+            pauseOnMouseEnter: true,
           }}
-          navigation
-          pagination={{ clickable: true }}
+
+          navigation={true}
+
+          pagination={{
+            clickable: true,
+          }}
+
           breakpoints={{
+
             320: {
               slidesPerView: 1,
+              spaceBetween: 14,
             },
-            768: {
+
+            650: {
               slidesPerView: 2,
+              spaceBetween: 16,
             },
+
             1024: {
               slidesPerView: 3,
+              spaceBetween: 18,
             },
+
           }}
-          className="placementSwiper"
+
+          className="recent-placement-swiper"
         >
-          {placements.map((student, index) => (
-            <SwiperSlide key={index}>
-              <div className="placement-card">
 
-                <img
-                  src={student.image}
-                  alt={student.name}
-                  className="student-image"
-                />
+          {placements.map((student) => (
 
-                <h3>{student.name}</h3>
+            <SwiperSlide key={student.name}>
 
-                <div className="course-badge">
-                  <GraduationCap size={15} />
-                  {student.course}
-                </div>
+              <article className="student-placement-card">
 
-                <div className="company">
+
+                {/* Student */}
+
+                <div className="student-profile">
 
                   <img
-                    src={student.logo}
-                    alt={student.company}
+                    src={student.image}
+                    alt={student.name}
+                    className="student-photo"
                   />
 
-                  <span>{student.company}</span>
+                  <div className="student-info">
+
+                    <h3>
+                      {student.name}
+                    </h3>
+
+                    <div className="student-location">
+
+                      <MapPin size={13} />
+
+                      {student.location}
+
+                    </div>
+
+                  </div>
 
                 </div>
 
-                <div className="salary">
-                  <IndianRupee size={18} />
-                  {student.salary}
+
+                {/* Course */}
+
+                <div className="student-course">
+
+                  <GraduationCap size={15} />
+
+                  <span>
+                    {student.course}
+                  </span>
+
                 </div>
 
-                <div className="location">
-                  <MapPin size={16} />
-                  {student.location}
+
+                {/* Divider */}
+
+                <div className="placement-divider"></div>
+
+
+                {/* Company */}
+
+                <div className="student-company">
+
+                  <span className="placement-label">
+                    Placed At
+                  </span>
+
+                  <div className="company-details">
+
+                    <img
+                      src={student.logo}
+                      alt={`${student.company} logo`}
+                    />
+
+                    <strong>
+                      {student.company}
+                    </strong>
+
+                  </div>
+
                 </div>
 
-                <button>
-                  View Profile
-                  <ArrowRight size={16} />
-                </button>
 
-              </div>
+                {/* Package */}
+
+                <div className="student-package">
+
+                  <div className="package-icon">
+
+                    <TrendingUp size={17} />
+
+                  </div>
+
+                  <div>
+
+                    <span>
+                      Package
+                    </span>
+
+                    <strong>
+                      {student.salary}
+                    </strong>
+
+                  </div>
+
+                </div>
+
+
+              </article>
+
             </SwiperSlide>
+
           ))}
+
         </Swiper>
 
       </div>
