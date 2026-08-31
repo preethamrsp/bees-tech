@@ -22,6 +22,17 @@ import gallery12 from "../../assets/beestechgallery/12.jpeg";
 import gallery13 from "../../assets/beestechgallery/13.jpeg";
 import gallery14 from "../../assets/beestechgallery/14.jpeg";
 import gallery15 from "../../assets/beestechgallery/15.jpeg";
+import gallery16 from "../../assets/teamouting/teamlunch.jpeg";
+import gallery17 from "../../assets/teamouting/teamlunch1.jpeg";
+import gallery18 from "../../assets/teamouting/teamlunch2.jpeg";
+import gallery19 from "../../assets/class/class3.jpeg";
+import gallery20 from "../../assets/class/class4.jpeg";
+import gallery21 from "../../assets/class/class5.jpeg";
+import gallery22 from "../../assets/class/class.jpeg";
+import gallery23 from "../../assets/class/class1.jpeg";
+import gallery24 from "../../assets/class/class2.jpeg";
+import gallery25 from "../../assets/class/class6.jpeg";
+
 
 const galleryImages = [
   {
@@ -30,24 +41,39 @@ const galleryImages = [
     category: "Campus",
   },
   {
-    image: gallery2,
-    title: "Industry Workshop",
+    image: gallery19,
+    title: "Bees Workshop",
     category: "Workshops",
   },
   {
-    image: gallery3,
-    title: "Student Activities",
-    category: "Students",
+    image: gallery20,
+    title: "Bees Workshop",
+    category: "Workshops",
+  },
+  {
+    image: gallery21,
+    title: "Bees Workshop",
+    category: "Workshops",
   },
   {
     image: gallery4,
     title: "Campus Events",
     category: "Events",
   },
+   {
+    image: gallery8,
+    title: "Campus Events",
+    category: "Events",
+  },
+   {
+    image: gallery12,
+    title: "Campus Events",
+    category: "Events",
+  },
   {
     image: gallery5,
     title: "Career Workshop",
-    category: "Workshops",
+    category: "Campus",
   },
   {
     image: gallery6,
@@ -60,27 +86,37 @@ const galleryImages = [
     category: "Training",
   },
   {
-    image: gallery8,
-    title: "Student Experience",
-    category: "Students",
-  },
-  {
     image: gallery9,
     title: "Campus Life",
     category: "Campus",
   },
   {
     image: gallery10,
-    title: "Learning Session",
+    title: "Training Session",
     category: "Training",
   },
   {
     image: gallery11,
     title: "Workshop",
-    category: "Workshops",
+    category: "Campus",
   },
-  {
-    image: gallery12,
+   {
+    image: gallery22,
+    title: "Training Session",
+    category: "Training",
+  },
+   {
+    image: gallery23,
+    title: "Student Activities",
+    category: "Students",
+  },
+   {
+    image: gallery24,
+    title: "Student Activities",
+    category: "Students",
+  },
+   {
+    image: gallery25,
     title: "Student Activities",
     category: "Students",
   },
@@ -99,6 +135,21 @@ const galleryImages = [
     title: "BEES Technologies",
     category: "Campus",
   },
+  {
+    image: gallery16,
+    title: "BEES Technologies",
+    category: "Bees Community",
+  },
+  {
+    image: gallery17,
+    title: "BEES Technologies",
+    category: "Bees Community",
+  },
+  {
+    image: gallery18,
+    title: "BEES Technologies",
+    category: "Bees Community",
+  },
 ];
 
 const categories = [
@@ -109,6 +160,7 @@ const categories = [
   "Events",
   "Training",
   "Career",
+  "Bees Community",
 ];
 
 export default function Gallery() {

@@ -18,9 +18,7 @@ const categories = [
   "Software",
   "Cloud",
   "Security",
-  "Emerging",
   "Language",
-  "Career",
 ];
 
 
@@ -98,8 +96,7 @@ function Courses() {
           <p>
             Explore industry-aligned programs across AI,
             software development, cloud, cyber security,
-            emerging technologies, languages and career
-            development.
+            languages and career development.
           </p>
 
         </div>
@@ -188,6 +185,7 @@ function Courses() {
           <div className="programs-results-header">
 
             <p>
+
               <strong>
                 {filteredCourses.length}
               </strong>
@@ -195,6 +193,7 @@ function Courses() {
               {filteredCourses.length === 1
                 ? " program found"
                 : " programs found"}
+
             </p>
 
 
@@ -213,7 +212,9 @@ function Courses() {
 
 
 
-          {/* Course Grid */}
+          {/* ==================================
+              COURSE GRID
+          ================================== */}
 
           {filteredCourses.length > 0 ? (
 
@@ -227,7 +228,9 @@ function Courses() {
                 >
 
 
-                  {/* Card Top */}
+                  {/* ==========================
+                      CARD TOP
+                  ========================== */}
 
                   <div className="program-card-top">
 
@@ -243,7 +246,9 @@ function Courses() {
 
 
 
-                  {/* Title */}
+                  {/* ==========================
+                      TITLE
+                  ========================== */}
 
                   <h2>
                     {course.title}
@@ -251,10 +256,14 @@ function Courses() {
 
 
 
-                  {/* Details */}
+                  {/* ==========================
+                      COURSE DETAILS
+                  ========================== */}
 
                   <div className="program-details">
 
+
+                    {/* Duration */}
 
                     <div className="program-detail">
 
@@ -278,6 +287,8 @@ function Courses() {
                     </div>
 
 
+
+                    {/* Career Outcome */}
 
                     <div className="program-detail">
 
@@ -305,32 +316,62 @@ function Courses() {
 
 
 
-                  {/* Footer */}
+                  {/* ==========================
+                      FOOTER
+                  ========================== */}
 
                   <div className="program-card-footer">
 
 
-                    <div className="program-salary">
+                    {/* PRICE */}
 
-                      <span>
-                        Expected Salary
+                    <div className="program-price-section">
+
+                      <span className="program-price-label">
+                        Course Fee
                       </span>
 
-                      <strong>
-                        {course.salary}
+
+                      <div className="program-price">
+
+                        <span className="program-original-price">
+                          ₹{course.price.toLocaleString("en-IN")}
+                        </span>
+
+
+                        <span className="program-discount">
+                          {course.discount}% OFF
+                        </span>
+
+                      </div>
+
+
+                      <strong className="program-discounted-price">
+                        ₹{course.discountedPrice.toLocaleString("en-IN")}
                       </strong>
+
+
+                      {/* Salary */}
+
+                      <span className="program-salary-text">
+                        Expected Salary: {course.salary}
+                      </span>
 
                     </div>
 
 
 
+                    {/* ENQUIRE BUTTON */}
+
                     <Link
                       to="/contact"
                       className="program-enquire"
                     >
+
                       Enquire
 
                       <ArrowUpRight size={15} />
+
                     </Link>
 
 
@@ -355,14 +396,17 @@ function Courses() {
                 <Search size={20} />
               </div>
 
+
               <h2>
                 No programs found
               </h2>
+
 
               <p>
                 Try another search term or select a
                 different category.
               </p>
+
 
               <button
                 type="button"
@@ -374,6 +418,34 @@ function Courses() {
             </div>
 
           )}
+
+
+
+          {/* ==================================
+              SCHOLARSHIP TERMS
+          ================================== */}
+
+          <div className="programs-terms">
+
+            <p>
+              <strong>* Scholarship Terms:</strong>{" "}
+              Course discounts are subject to eligibility
+              based on academic performance. Students with
+              a minimum CGPA of <strong>7.0</strong> are
+              eligible for scholarship consideration.
+              Students with a CGPA of <strong>9.0 or above</strong>
+              are eligible for the maximum scholarship of
+              <strong> 25%</strong>.
+            </p>
+
+            <p>
+              Scholarship percentage is determined based
+              on the student's verified academic records
+              and applicable scholarship criteria.
+            </p>
+
+          </div>
+
 
         </div>
 

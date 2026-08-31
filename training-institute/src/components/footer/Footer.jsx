@@ -51,12 +51,12 @@ const programLinks = [
 const socialLinks = [
   {
     label: "LinkedIn",
-    href: "#",
+    href: "https://www.linkedin.com/company/bees-technologies/",
     icon: FaLinkedinIn,
   },
   {
     label: "Instagram",
-    href: "#",
+    href: "https://www.instagram.com/bees_technologies?igsh=MW0xcHYxb3NkY2h2cg==",
     icon: FaInstagram,
   },
   {
@@ -215,6 +215,11 @@ function Footer() {
 
           {/* Address */}
 
+          <a
+            href="https://www.google.com/maps/place/BEES+TECHNOLOGIES/@12.9320736,77.5838285,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae1520360a39cb:0x2e1cfd167bdc4d3d!8m2!3d12.9320736!4d77.5838285!16s%2Fg%2F11z9r2p5yw?entry=ttu&g_ep=EgoyMDI2MDgyMy4wIKXMDSoASAFQAw%3D%3D"
+            className="footer-contact-item"
+          >
+
           <div className="footer-contact-item">
 
             <div className="footer-contact-icon">
@@ -226,7 +231,8 @@ function Footer() {
             </span>
 
           </div>
-
+          
+          </a>
 
           {/* Email */}
 

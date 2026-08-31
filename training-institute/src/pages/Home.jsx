@@ -9,12 +9,13 @@ import RecentPlacements from "../components/RecentPlacements/RecentPlacements";
 import FAQ from "../components/FAQ/FAQ";
 import Scholarship from "../components/Scholarship/Scholarship";
 import GalleryPreview from "../components/GalleryPreview/GalleryPreview";    
-
+import CEOSection from "../components/CEOSection/CEOSection";
 
 function Home() {
   return (
     <>
     
+
       <Hero />
 
 
@@ -27,7 +28,8 @@ function Home() {
         <PopularCourses />
         <PlacementStats />
         <RecentPlacements /> 
-         <Scholarship />    
+         <Scholarship />  
+          <CEOSection />  
           <FAQ />
     
     </>

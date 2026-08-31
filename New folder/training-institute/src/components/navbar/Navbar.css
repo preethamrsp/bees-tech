@@ -1,0 +1,331 @@
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background: #ffffff;
+    z-index: 999;
+    transition: box-shadow 0.3s ease;
+}
+
+.navbar.sticky {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+
+.navbar-container {
+    height: 82px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* ==========================================
+   LOGO
+========================================== */
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    display: block;
+    height: 50px;
+    width: auto;
+}
+
+
+/* ==========================================
+   DESKTOP NAVIGATION
+========================================== */
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.desktop-nav .nav-link {
+    position: relative;
+
+    text-decoration: none;
+
+    color: var(--heading);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    letter-spacing: 0.2px;
+
+    padding: 30px 0;
+
+    transition: color 0.25s ease;
+}
+
+
+/* Hover */
+
+.desktop-nav .nav-link:hover {
+    color: var(--secondary);
+}
+
+
+/* Underline */
+
+.desktop-nav .nav-link::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 20px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--secondary);
+
+    transform: translateX(-50%);
+
+    border-radius: 10px;
+
+    transition: width 0.25s ease;
+}
+
+
+/* Hover underline */
+
+.desktop-nav .nav-link:hover::after {
+    width: 100%;
+}
+
+
+/* ACTIVE PAGE */
+
+.desktop-nav .nav-link.active {
+    color: var(--secondary);
+}
+
+.desktop-nav .nav-link.active::after {
+    width: 100%;
+}
+
+
+/* ==========================================
+   DESKTOP ACTION
+========================================== */
+
+.desktop-actions {
+    display: flex;
+    align-items: center;
+}
+
+.apply-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+
+    background: var(--secondary);
+    color: #000000;
+
+    padding: 12px 24px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    border-radius: 5px;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.apply-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 18px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ==========================================
+   MOBILE TOGGLE
+========================================== */
+
+.mobile-toggle {
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px;
+
+    border: none;
+    background: transparent;
+
+    color: var(--heading);
+
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   MOBILE MENU
+========================================== */
+
+.mobile-menu {
+    position: absolute;
+
+    top: 82px;
+    left: 0;
+
+    width: 100%;
+
+    background: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+
+    max-height: 0;
+
+    overflow: hidden;
+
+    transition: max-height 0.35s ease;
+}
+
+.mobile-menu.active {
+    max-height: 700px;
+
+    padding: 12px 0 20px;
+
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Mobile links */
+
+.mobile-menu .mobile-nav-link {
+    position: relative;
+
+    padding: 15px 8%;
+
+    text-decoration: none;
+
+    color: var(--heading);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    letter-spacing: 0.2px;
+
+    border-bottom: 1px solid #eeeeee;
+
+    transition:
+        color 0.25s ease,
+        background 0.25s ease;
+}
+
+
+/* Mobile hover */
+
+.mobile-menu .mobile-nav-link:hover {
+    color: var(--secondary);
+
+    background: #fafafa;
+}
+
+
+/* Mobile active page */
+
+.mobile-menu .mobile-nav-link.active {
+    color: var(--secondary);
+
+    background: rgba(255, 193, 7, 0.06);
+}
+
+
+/* Active indicator */
+
+.mobile-menu .mobile-nav-link.active::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 3px;
+    height: 100%;
+
+    background: var(--secondary);
+}
+
+
+/* ==========================================
+   MOBILE APPLY BUTTON
+========================================== */
+
+.apply-btn-mobile {
+    margin: 20px 8% 0;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    background: var(--secondary);
+    color: #000000;
+
+    padding: 14px 20px;
+
+    border-radius: 5px;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1200px) {
+
+    .desktop-nav {
+        gap: 24px;
+    }
+
+}
+
+
+@media (max-width: 992px) {
+
+    .desktop-nav,
+    .desktop-actions {
+        display: none;
+    }
+
+    .mobile-toggle {
+        display: flex;
+    }
+
+    .navbar-container {
+        height: 72px;
+    }
+
+    .logo img {
+        height: 44px;
+    }
+
+    .mobile-menu {
+        top: 72px;
+    }
+
+}

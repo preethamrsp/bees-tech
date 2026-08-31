@@ -8,9 +8,9 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-const COURSE_FEE = 40000;
 
 function ScholarshipPage() {
+
   /* ==========================================
      STUDENT DETAILS
   ========================================== */
@@ -22,62 +22,133 @@ function ScholarshipPage() {
     course: "",
   });
 
+
+  /* ==========================================
+     CGPA
+  ========================================== */
+
   const [cgpa, setCgpa] = useState(7.5);
+
 
   /* ==========================================
      FORM CHANGE
   ========================================== */
 
   const handleChange = (e) => {
+
     const { name, value } = e.target;
 
     setStudent((prev) => ({
       ...prev,
       [name]: value,
     }));
+
   };
+
+
+  /* ==========================================
+     SELECTED COURSE
+  ========================================== */
+
+  const selectedCourse = useMemo(() => {
+
+    return courses.find(
+      (course) => course.title === student.course
+    );
+
+  }, [student.course]);
+
+
+  /* ==========================================
+     COURSE FEE
+     
+     Uses discountedPrice from coursesData.js
+     
+     Example:
+     Data Analytics with AI → ₹26,000
+     Data Science → ₹30,000
+     Java Full Stack → ₹50,000
+     Python Full Stack → ₹30,000
+     ========================================== */
+
+  const COURSE_FEE = selectedCourse
+    ? selectedCourse.price
+    : 0;
+
 
   /* ==========================================
      SCHOLARSHIP CALCULATION
   ========================================== */
 
   const scholarship = useMemo(() => {
+
     if (cgpa >= 9) return 25;
+
     if (cgpa >= 8.5) return 20;
+
     if (cgpa >= 8) return 18;
+
     if (cgpa >= 7.5) return 15;
+
     if (cgpa >= 7) return 10;
 
     return 0;
+
   }, [cgpa]);
+
+
+  /* ==========================================
+     SCHOLARSHIP AMOUNT
+  ========================================== */
 
   const amountSaved = Math.round(
     (COURSE_FEE * scholarship) / 100
   );
 
+
+  /* ==========================================
+     FINAL PAYABLE FEE
+  ========================================== */
+
   const payable = COURSE_FEE - amountSaved;
+
 
   /* ==========================================
      APPLY FOR SCHOLARSHIP
   ========================================== */
 
   const applyScholarship = () => {
+
     if (
       !student.name.trim() ||
       !student.phone.trim() ||
       !student.email.trim() ||
       !student.course
     ) {
+
       alert("Please fill all the details.");
+
       return;
     }
 
+
     if (cgpa < 7) {
+
       alert(
         "A minimum CGPA of 7.0 is required to apply for the merit scholarship."
       );
+
       return;
     }
+
+
+    if (!selectedCourse) {
+
+      alert("Please select a course.");
+
+      return;
+    }
+
 
     const message = `Hello BEES Technologies,
 
@@ -122,22 +193,29 @@ Please contact me regarding the scholarship process.
 
 Thank you.`;
 
-    const whatsappURL = `https://wa.me/919886667060?text=${encodeURIComponent(
-      message
-    )}`;
+
+    const whatsappURL =
+      `https://wa.me/919886667060?text=${encodeURIComponent(
+        message
+      )}`;
+
 
     window.open(
       whatsappURL,
       "_blank",
       "noopener,noreferrer"
     );
+
   };
 
+
   return (
+
     <main className="scholarship-page">
 
+
       {/* ==========================================
-          HERO SECTION
+          HERO
       ========================================== */}
 
       <section className="scholarship-hero">
@@ -148,11 +226,13 @@ Thank you.`;
             MERIT SCHOLARSHIP
           </span>
 
+
           <h1>
             Talent deserves
             <br />
             opportunities.
           </h1>
+
 
           <p>
             BEES Technologies provides scholarships
@@ -167,6 +247,7 @@ Thank you.`;
       </section>
 
 
+
       {/* ==========================================
           ELIGIBILITY + CALCULATOR
       ========================================== */}
@@ -174,6 +255,7 @@ Thank you.`;
       <section className="eligibility-section">
 
         <div className="container scholarship-grid">
+
 
           {/* ======================================
               LEFT SIDE
@@ -185,16 +267,14 @@ Thank you.`;
               ELIGIBILITY
             </span>
 
+
             <h2>
               Scholarship Eligibility
             </h2>
 
 
-            {/* ====================================
-                ELIGIBILITY LIST
-            ==================================== */}
-
             <div className="eligibility-list">
+
 
               <div className="eligibility-item">
 
@@ -246,6 +326,7 @@ Thank you.`;
             </div>
 
 
+
             {/* ====================================
                 MERIT RECOGNITION
             ==================================== */}
@@ -274,26 +355,31 @@ Thank you.`;
           </div>
 
 
+
           {/* ======================================
               RIGHT SIDE - CALCULATOR
           ====================================== */}
 
           <div className="calculator">
 
+
             <span className="section-tag">
               SCHOLARSHIP CALCULATOR
             </span>
+
 
             <h2>
               Estimate your Scholarship
             </h2>
 
 
+
             {/* ====================================
-                STUDENT FORM
+                STUDENT DETAILS
             ==================================== */}
 
             <div className="student-form">
+
 
               <input
                 type="text"
@@ -325,6 +411,8 @@ Thank you.`;
               />
 
 
+              {/* COURSE */}
+
               <select
                 name="course"
                 value={student.course}
@@ -334,6 +422,7 @@ Thank you.`;
                 <option value="">
                   Select Course
                 </option>
+
 
                 {courses.map((course) => (
 
@@ -351,6 +440,7 @@ Thank you.`;
             </div>
 
 
+
             {/* ====================================
                 CGPA SLIDER
             ==================================== */}
@@ -362,6 +452,7 @@ Thank you.`;
                 <span>
                   Your CGPA
                 </span>
+
 
                 <strong>
                   {cgpa.toFixed(1)}
@@ -382,7 +473,37 @@ Thank you.`;
                 }
               />
 
+
+              {/* CGPA MESSAGE */}
+
+              <div className="cgpa-message">
+
+                {cgpa < 7 ? (
+
+                  <span>
+                    Minimum CGPA required: 7.0
+                  </span>
+
+                ) : cgpa >= 9 ? (
+
+                  <span>
+                    🎉 You are eligible for the maximum
+                    <strong> 25% scholarship!</strong>
+                  </span>
+
+                ) : (
+
+                  <span>
+                    You are eligible for a
+                    <strong> {scholarship}% scholarship.</strong>
+                  </span>
+
+                )}
+
+              </div>
+
             </div>
+
 
 
             {/* ====================================
@@ -397,18 +518,42 @@ Thank you.`;
                   Program Fee
                 </span>
 
+
                 <strong>
-                  ₹{COURSE_FEE.toLocaleString("en-IN")}
+                  {selectedCourse
+                    ? `₹${COURSE_FEE.toLocaleString("en-IN")}`
+                    : "Select Course"}
                 </strong>
 
               </div>
 
 
               <div className="program-fee-box">
-                Standard Course Fee
+
+                {selectedCourse ? (
+
+                  <>
+                    <span>
+                      {selectedCourse.title}
+                    </span>
+
+                    <strong>
+                      ₹{COURSE_FEE.toLocaleString("en-IN")}
+                    </strong>
+                  </>
+
+                ) : (
+
+                  <span>
+                    Select a course to view the fee
+                  </span>
+
+                )}
+
               </div>
 
             </div>
+
 
 
             {/* ====================================
@@ -426,11 +571,13 @@ Thank you.`;
                   Scholarship
                 </small>
 
+
                 <h3>
                   {scholarship}%
                 </h3>
 
               </div>
+
 
 
               {/* Savings */}
@@ -441,11 +588,13 @@ Thank you.`;
                   You Save
                 </small>
 
+
                 <h3>
                   ₹{amountSaved.toLocaleString("en-IN")}
                 </h3>
 
               </div>
+
 
 
               {/* Final Fee */}
@@ -456,6 +605,7 @@ Thank you.`;
                   Final Fee
                 </small>
 
+
                 <h3>
                   ₹{payable.toLocaleString("en-IN")}
                 </h3>
@@ -463,6 +613,7 @@ Thank you.`;
               </div>
 
             </div>
+
 
 
             {/* ====================================
@@ -473,9 +624,11 @@ Thank you.`;
               type="button"
               className="apply-btn"
               onClick={applyScholarship}
+              disabled={!selectedCourse || cgpa < 7}
             >
               Apply for Scholarship
             </button>
+
 
           </div>
 
@@ -484,7 +637,10 @@ Thank you.`;
       </section>
 
     </main>
+
   );
+
 }
+
 
 export default ScholarshipPage;

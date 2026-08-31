@@ -1,0 +1,585 @@
+/* ==========================================
+   CONTACT PAGE
+========================================== */
+
+.contact-page {
+  width: 100%;
+  background: #ffffff; 
+  color: #2e2e2e;
+}
+
+.contact-page .container {
+    width: min(1200px, 92%);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 430px;
+
+  gap: 70px;
+
+  align-items: start;
+}
+
+
+/* ==========================================
+   LEFT CONTENT
+========================================== */
+
+.contact-left {
+  max-width: 650px;
+  padding-top: 12px;
+}
+
+
+/* ==========================================
+   TAG
+========================================== */
+
+.contact-page .section-tag {
+  display: inline-block;
+
+  margin-bottom: 14px;
+
+  color: #f4c542;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 700;
+  
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+}
+
+
+/* ==========================================
+   HEADING
+========================================== */
+
+.contact-left h1 {
+  max-width: 620px;
+
+  margin: 0 0 18px;
+
+  color: #2e2e2e;
+
+  font-size: 46px;
+  font-weight: 800;
+
+  line-height: 1.12;
+
+  letter-spacing: -1px;
+}
+
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.contact-left > p {
+  max-width: 570px;
+
+  margin: 0;
+
+  color: #666666;
+
+  font-size: 15px;
+
+  line-height: 1.75;
+}
+
+
+/* ==========================================
+   CONTACT INFO
+========================================== */
+
+.contact-info {
+  max-width: 570px;
+
+  margin-top: 38px;
+
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 12px;
+}
+
+
+/* ==========================================
+   INFO CARD
+========================================== */
+
+.info-card {
+  min-height: 88px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 15px;
+
+  background: #ffffff;
+
+  border: 1px solid #e8e8e8;
+
+  border-radius: 8px;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+.info-card:hover {
+  transform: translateY(-3px);
+
+  border-color: #f4c542;
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+
+/* ==========================================
+   INFO ICON
+========================================== */
+
+.info-card svg {
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  padding: 9px;
+
+  background: #fff7dc;
+
+  color: #c7950d;
+
+  border-radius: 7px;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+
+.info-card:hover svg {
+  transform: scale(1.05);
+
+  background: #f4c542;
+
+  color: #2e2e2e;
+}
+
+
+/* ==========================================
+   INFO TEXT
+========================================== */
+
+.info-card small {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #999999;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 1.2px;
+
+  text-transform: uppercase;
+}
+
+
+.info-card h4 {
+  margin: 0;
+
+  color: #2e2e2e;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   CONTACT FORM
+========================================== */
+
+.contact-form {
+  width: 100%;
+
+  padding: 30px;
+
+  background: #2e2e2e;
+
+  border-radius: 10px;
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.1);
+}
+
+
+/* ==========================================
+   FORM HEADING
+========================================== */
+
+.contact-form h2 {
+  margin: 0 0 24px;
+
+  color: #ffffff;
+
+  font-size: 26px;
+  font-weight: 700;
+
+  line-height: 1.25;
+
+  letter-spacing: -0.4px;
+}
+
+
+/* ==========================================
+   FORM
+========================================== */
+
+.contact-form form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 13px;
+}
+
+
+/* ==========================================
+   INPUTS
+========================================== */
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+
+  padding: 0 14px;
+
+  background: rgba(255, 255, 255, 0.055);
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+
+  border-radius: 6px;
+
+  outline: none;
+
+  color: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* Input height */
+
+.contact-form input,
+.contact-form select {
+  height: 46px;
+}
+
+
+/* Textarea */
+
+.contact-form textarea {
+  min-height: 110px;
+
+  padding-top: 13px;
+
+  padding-bottom: 13px;
+
+  resize: vertical;
+
+  line-height: 1.6;
+}
+
+
+/* Placeholder */
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #a9a9a9;
+}
+
+
+/* Select */
+
+.contact-form select {
+  color: #bcbcbc;
+
+  cursor: pointer;
+}
+
+
+.contact-form select:valid {
+  color: #ffffff;
+}
+
+
+.contact-form option {
+  background: #ffffff;
+
+  color: #2e2e2e;
+}
+
+
+/* ==========================================
+   INPUT FOCUS
+========================================== */
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: #f4c542;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  box-shadow:
+    0 0 0 3px rgba(244, 197, 66, 0.1);
+}
+
+
+/* ==========================================
+   SUBMIT BUTTON
+========================================== */
+
+.contact-form button {
+  min-height: 47px;
+
+  margin-top: 4px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 0 20px;
+
+  background: #f4c542;
+
+  color: #2e2e2e;
+
+  border: none;
+
+  border-radius: 6px;
+
+  font-family: inherit;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+.contact-form button:hover {
+  transform: translateY(-2px);
+
+  background: #eeba23;
+
+  box-shadow:
+    0 10px 25px rgba(244, 197, 66, 0.22);
+}
+
+
+.contact-form button:active {
+  transform: translateY(0);
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 992px) {
+
+  .contact-page {
+    padding: 65px 0 75px;
+  }
+
+
+  .contact-page .container {
+    grid-template-columns: 1fr 390px;
+
+    gap: 40px;
+  }
+
+
+  .contact-left h1 {
+    font-size: 40px;
+  }
+
+
+  .contact-info {
+    grid-template-columns: 1fr;
+  }
+
+
+  .contact-form {
+    padding: 27px;
+  }
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+
+  .contact-page {
+    padding: 55px 0 65px;
+  }
+
+
+  .contact-page .container {
+    grid-template-columns: 1fr;
+
+    gap: 45px;
+  }
+
+
+  .contact-left {
+    max-width: 100%;
+
+    padding-top: 0;
+  }
+
+
+  .contact-left h1 {
+    font-size: 34px;
+
+    letter-spacing: -0.6px;
+  }
+
+
+  .contact-left > p {
+    max-width: 100%;
+
+    font-size: 14px;
+  }
+
+
+  .contact-info {
+    max-width: 100%;
+
+    margin-top: 30px;
+
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+
+  .contact-form {
+    max-width: 100%;
+
+    padding: 26px 22px;
+  }
+
+
+  .contact-form h2 {
+    font-size: 24px;
+  }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 520px) {
+
+  .contact-page {
+    padding: 45px 0 55px;
+  }
+
+
+  .contact-page .container {
+    padding: 0 16px;
+  }
+
+
+  .contact-left h1 {
+    font-size: 30px;
+
+    line-height: 1.15;
+  }
+
+
+  .contact-info {
+    grid-template-columns: 1fr;
+
+    gap: 10px;
+  }
+
+
+  .info-card {
+    min-height: 76px;
+
+    padding: 13px;
+  }
+
+
+  .contact-form {
+    padding: 23px 18px;
+  }
+
+
+  .contact-form h2 {
+    margin-bottom: 20px;
+
+    font-size: 22px;
+  }
+
+
+  .contact-form input,
+  .contact-form select {
+    height: 44px;
+  }
+
+
+  .contact-form textarea {
+    min-height: 100px;
+  }
+
+
+  .contact-form button {
+    min-height: 45px;
+  }
+
+}
+.info-card {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.info-card:hover h4 {
+  color: #f4c542;
+}

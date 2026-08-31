@@ -1,0 +1,374 @@
+/* ==========================================
+   COMPANY LOGO SECTION
+========================================== */
+
+.company-section {
+    position: relative;
+
+    padding: 15px 0 15px;
+
+    background: #f7f8fa;
+
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.company-header {
+    max-width: 700px;
+
+    margin: 0 auto 38px;
+
+    text-align: center;
+}
+
+
+/* Tag */
+
+.company-tag {
+    display: inline-flex;
+
+    align-items: center;
+
+    margin-bottom: 13px;
+
+    padding: 7px 14px;
+
+    background: rgba(244, 197, 66, 0.14);
+
+    color: #b88908;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+
+    text-transform: uppercase;
+}
+
+
+/* Heading */
+
+.company-header h2 {
+    margin: 0 0 13px;
+
+    color: #292929;
+
+    font-size: 34px;
+
+    line-height: 1.25;
+
+    font-weight: 750;
+
+    letter-spacing: -0.7px;
+}
+
+
+/* Description */
+
+.company-header p {
+    max-width: 590px;
+
+    margin: 0 auto;
+
+    color: #6b6b6b;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   LOGO SLIDER
+========================================== */
+
+.logo-slider {
+    position: relative;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    padding: 5px 0 10px;
+}
+
+
+/* Left fade */
+
+.logo-slider::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 100px;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        to right,
+        #f7f8fa 0%,
+        rgba(247, 248, 250, 0) 100%
+    );
+}
+
+
+/* Right fade */
+
+.logo-slider::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    right: 0;
+
+    width: 100px;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        to left,
+        #f7f8fa 0%,
+        rgba(247, 248, 250, 0) 100%
+    );
+}
+
+
+/* ==========================================
+   LOGO TRACK
+========================================== */
+
+.logo-track {
+    display: flex;
+
+    align-items: center;
+
+    width: max-content;
+
+    animation: logoScroll 32s linear infinite;
+
+    will-change: transform;
+}
+
+
+/* Pause on hover */
+
+.logo-track:hover {
+    animation-play-state: paused;
+}
+
+
+/* ==========================================
+   LOGO ITEM
+========================================== */
+
+.logo-item {
+    width: 165px;
+
+    height: 82px;
+
+    margin: 0 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #ffffff;
+
+    border: 1px solid #e8e8e8;
+
+    border-radius: 10px;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Hover */
+
+.logo-item:hover {
+    transform: translateY(-4px);
+
+    border-color: #dedede;
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ==========================================
+   LOGO IMAGE
+========================================== */
+
+.logo-item img {
+    display: block;
+
+    width: 105px;
+
+    height: 38px;
+
+    object-fit: contain;
+
+    filter: grayscale(100%);
+
+    opacity: 0.65;
+
+    transition:
+        filter 0.3s ease,
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* Logo hover */
+
+.logo-item:hover img {
+    filter: grayscale(0%);
+
+    opacity: 1;
+
+    transform: scale(1.03);
+}
+
+
+/* ==========================================
+   ANIMATION
+========================================== */
+
+@keyframes logoScroll {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 992px) {
+
+    .company-section {
+        padding: 55px 0 60px;
+    }
+
+    .company-header h2 {
+        font-size: 31px;
+    }
+
+    .logo-item {
+        width: 150px;
+
+        height: 78px;
+    }
+
+    .logo-item img {
+        width: 95px;
+
+        height: 35px;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .company-section {
+        padding: 50px 0 55px;
+    }
+
+    .company-header {
+        margin-bottom: 30px;
+    }
+
+    .company-header h2 {
+        font-size: 27px;
+
+        letter-spacing: -0.4px;
+    }
+
+    .company-header p {
+        font-size: 14px;
+
+        padding: 0 10px;
+    }
+
+    .logo-slider::before,
+    .logo-slider::after {
+        width: 45px;
+    }
+
+    .logo-item {
+        width: 135px;
+
+        height: 70px;
+
+        margin: 0 7px;
+    }
+
+    .logo-item img {
+        width: 85px;
+
+        height: 32px;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+
+    .company-header h2 {
+        font-size: 24px;
+    }
+
+    .company-tag {
+        font-size: 10px;
+    }
+
+    .logo-item {
+        width: 125px;
+
+        height: 66px;
+    }
+
+    .logo-item img {
+        width: 80px;
+
+        height: 30px;
+    }
+
+}

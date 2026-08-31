@@ -574,3 +574,12 @@
   }
 
 }
+.info-card {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.info-card:hover h4 {
+  color: #f4c542;
+}

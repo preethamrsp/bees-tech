@@ -1,0 +1,107 @@
+.announcement-bar {
+  width: 100%;
+  height: 40px;
+  background: #111827;
+  color: #ffffff;
+  overflow: hidden;
+  font-size: 13px;
+}
+
+/* Desktop */
+
+.announcement-desktop {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.announcement-main {
+  font-weight: 600;
+}
+
+.announcement-divider {
+  opacity: 0.45;
+}
+
+.announcement-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 8px;
+
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.announcement-link:hover {
+  opacity: 0.8;
+}
+
+/* Mobile */
+
+.announcement-mobile {
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.announcement-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+
+  animation: announcement-slide 22s linear infinite;
+}
+
+.announcement-item {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding-right: 60px;
+  white-space: nowrap;
+}
+
+/* Sliding animation */
+
+@keyframes announcement-slide {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  .announcement-bar {
+    height: 36px;
+    font-size: 11px;
+  }
+
+  .announcement-desktop {
+    display: none;
+  }
+
+  .announcement-mobile {
+    display: block;
+  }
+
+  .announcement-item {
+    gap: 9px;
+    padding-right: 45px;
+  }
+
+  .announcement-link {
+    margin-left: 4px;
+  }
+}

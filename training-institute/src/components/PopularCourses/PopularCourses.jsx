@@ -5,7 +5,6 @@ import {
   Code2,
   Database,
   Cloud,
-  Palette,
   BarChart3,
   Brain,
   ArrowRight,
@@ -15,34 +14,34 @@ import {
 
 const courses = [
   {
-    icon: Code2,
-    title: "Full Stack Development",
-    duration: "6 Months",
-  },
-  {
-    icon: Cloud,
-    title: "AWS & DevOps",
-    duration: "5 Months",
-  },
-  {
-    icon: Database,
-    title: "Data Analytics",
-    duration: "4 Months",
-  },
-  {
-    icon: Palette,
-    title: "UI / UX Design",
-    duration: "4 Months",
-  },
-  {
-    icon: BarChart3,
-    title: "Digital Marketing",
+    icon: Brain,
+    title: "Data Analytics with AI",
     duration: "3 Months",
   },
   {
-    icon: Brain,
-    title: "Python Programming",
-    duration: "4 Months",
+    icon: BarChart3,
+    title: "Data Science",
+    duration: "3 Months",
+  },
+  {
+    icon: Code2,
+    title: "Java Full Stack",
+    duration: "5 Months",
+  },
+  {
+    icon: Code2,
+    title: "Python Full Stack",
+    duration: "3 Months",
+  },
+  {
+    icon: Cloud,
+    title: "Cloud Computing",
+    duration: "3 Months",
+  },
+   {
+    icon: Code2,
+    title: "Cyber Security",
+    duration: "3 Months",
   },
 ];
 
@@ -55,12 +54,10 @@ const courseFeatures = [
 export default function PopularCourses() {
   return (
     <section className="courses-section">
-
       <div className="container">
 
         {/* Header */}
         <div className="courses-header">
-
           <span className="courses-tag">
             Our Courses
           </span>
@@ -73,14 +70,11 @@ export default function PopularCourses() {
             Industry-designed programs that prepare you with
             practical skills for today's most in-demand careers.
           </p>
-
         </div>
 
         {/* Courses */}
         <div className="courses-grid">
-
           {courses.map((course) => {
-
             const Icon = course.icon;
 
             return (
@@ -110,19 +104,15 @@ export default function PopularCourses() {
 
                 {/* Features */}
                 <ul className="course-features">
-
                   {courseFeatures.map((feature) => (
                     <li key={feature}>
-
                       <span className="course-check">
                         <Check size={12} />
                       </span>
 
                       {feature}
-
                     </li>
                   ))}
-
                 </ul>
 
                 {/* CTA */}
@@ -137,12 +127,10 @@ export default function PopularCourses() {
               </div>
             );
           })}
-
         </div>
 
         {/* View All */}
         <div className="all-courses">
-
           <Link
             to="/courses"
             className="view-courses-btn"
@@ -150,11 +138,9 @@ export default function PopularCourses() {
             View All Courses
             <ArrowRight size={16} />
           </Link>
-
         </div>
 
       </div>
-
     </section>
   );
 }

@@ -1,69 +1,197 @@
+/* ==========================================
+   DEGREE DATA
+========================================== */
+
 export const degreeData = {
-  "B.Com": {
+
+  "B.E.": {
     jobs: [
-      "Accountant",
-      "Financial Analyst",
-      "Banking Executive",
-      "Tax Consultant"
+      "Software Engineer",
+      "Cloud Engineer",
+      "DevOps Engineer",
+      "AI Engineer",
     ],
-    course: "Data Analytics"
+    course: "Cloud Computing",
   },
+
+
+  "BBA": {
+    jobs: [
+      "Business Analyst",
+      "Business Development Executive",
+      "Operations Executive",
+      "Marketing Executive",
+    ],
+    course: "Data Analytics with AI",
+  },
+
 
   "BCA": {
     jobs: [
       "Software Developer",
       "Frontend Developer",
       "Backend Developer",
-      "QA Engineer"
+      "QA Engineer", 
     ],
-    course: "Full Stack Development"
+    course: "Python Full Stack",
   },
 
-  "B.Tech": {
+
+  "MCA": {
     jobs: [
       "Software Engineer",
-      "DevOps Engineer",
+      "Full Stack Developer",
       "Cloud Engineer",
-      "AI Engineer"
+      "AI Engineer",
     ],
-    course: "Cloud & DevOps"
+    course: "Java Full Stack",
   },
 
-  "MBA": {
+
+  "B.A.": {
     jobs: [
       "Business Analyst",
-      "Project Manager",
-      "Product Manager"
+      "Digital Marketing Executive",
+      "Content Strategist",
+      "Data Analyst",
     ],
-    course: "Business Analytics"
-  }
+    course: "Data Analytics with AI",
+  },
+
+
+  "Other Degree Courses": {
+    jobs: [
+      "Software Developer",
+      "Data Analyst",
+      "Cloud Engineer",
+      "AI Engineer",
+    ],
+    course: "Data Analytics with AI",
+  },
+
 };
 
+
+/* ==========================================
+   COURSE DATA
+========================================== */
+
 export const courseData = {
-  "Full Stack Development": {
-    jobs: [
-      "Frontend Developer",
-      "Backend Developer",
-      "Full Stack Developer",
-      "Software Engineer"
-    ]
-  },
 
-  "Cloud & DevOps": {
-    jobs: [
-      "Cloud Engineer",
-      "AWS Engineer",
-      "DevOps Engineer",
-      "Site Reliability Engineer"
-    ]
-  },
 
-  "Data Analytics": {
+  /* ========================================
+     DATA & AI
+  ======================================== */
+
+  "Data Analytics with AI": {
+
     jobs: [
       "Data Analyst",
-      "BI Developer",
-      "SQL Developer",
-      "Reporting Analyst"
-    ]
-  }
+      "Business Intelligence Analyst",
+      "Data Analytics Specialist",
+      "Reporting Analyst",
+    ],
+
+  },
+
+
+  "Data Science": {
+
+    jobs: [
+      "Data Scientist",
+      "Machine Learning Engineer",
+      "Data Analyst",
+      "AI Engineer",
+    ],
+
+  },
+
+
+  "Generative AI": {
+
+    jobs: [
+      "Generative AI Engineer",
+      "AI Engineer",
+      "LLM Engineer",
+      "AI Application Developer",
+    ],
+
+  },
+
+
+  /* ========================================
+     SOFTWARE
+  ======================================== */
+
+  "Java Full Stack": {
+
+    jobs: [
+      "Java Developer",
+      "Full Stack Developer",
+      "Backend Developer",
+      "Software Engineer",
+    ],
+
+  },
+
+
+  "Python Full Stack": {
+
+    jobs: [
+      "Python Developer",
+      "Full Stack Developer",
+      "Backend Developer",
+      "Software Engineer",
+    ],
+
+  },
+
+
+  /* ========================================
+     CLOUD
+  ======================================== */
+
+  "Cloud Computing": {
+
+    jobs: [
+      "Cloud Engineer",
+      "AWS Cloud Engineer",
+      "Cloud Administrator",
+      "DevOps Engineer",
+    ],
+
+  },
+
+
+  /* ========================================
+     SECURITY
+  ======================================== */
+
+  "Cybersecurity": {
+
+    jobs: [
+      "Cyber Security Analyst",
+      "Security Engineer",
+      "SOC Analyst",
+      "Information Security Analyst",
+    ],
+
+  },
+
+
+  /* ========================================
+     LANGUAGE
+  ======================================== */
+
+  "Spoken English": {
+
+    jobs: [
+      "Professional Communication",
+      "Customer Support Executive",
+      "Business Communication",
+      "Corporate Communication",
+    ],
+
+  },
+
 };

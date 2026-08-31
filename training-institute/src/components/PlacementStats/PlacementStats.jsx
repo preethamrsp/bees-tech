@@ -1,6 +1,6 @@
 import "./PlacementStats.css";
 import { Link } from "react-router-dom";
-
+ 
 import {
   Users,
   BriefcaseBusiness,
@@ -12,7 +12,7 @@ import {
 const stats = [
   {
     icon: Users,
-    number: "10,000+",
+    number: "3,000+",
     title: "Students Trained",
     description:
       "Successfully trained across multiple career domains.",
@@ -26,7 +26,7 @@ const stats = [
   },
   {
     icon: Building2,
-    number: "500+",
+    number: "150+",
     title: "Hiring Partners",
     description:
       "Connections across startups and global enterprises.",

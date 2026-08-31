@@ -45,3 +45,7 @@ ul {
 section {
   padding: var(--section-padding) 0;
 }
+
+html {
+  scroll-behavior: auto;
+}

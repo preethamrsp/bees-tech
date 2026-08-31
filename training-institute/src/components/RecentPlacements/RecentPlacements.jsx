@@ -21,65 +21,66 @@ import "swiper/css/pagination";
 
 /* Company Logos */
 
-import infosys from "../../assets/logos/infosys.svg";
-import google from "../../assets/logos/google.svg";
-import microsoft from "../../assets/logos/microsoft.svg";
+import birla from "../../assets/logos/opus.webp";
+import honeywell from "../../assets/logos/honeywell.png";
+import concentrix from "../../assets/logos/concentrix.webp";
+import cognizant from "../../assets/logos/cognizant.jpg";
+import Psg from "../../assets/logos/psg.jpg";
+
+
+import gallery1 from "../../assets/students/Harshitha.jpeg";
+import gallery2 from "../../assets/students/Viswanath.jpeg";
+import gallery3 from "../../assets/students/salma_simil.jpeg";
+import gallery4 from "../../assets/students/Kartick.jpeg";
+import gallery5 from "../../assets/students/Merlins_Ruskin.jpeg";
+import { PiSpinnerGap } from "react-icons/pi";
 
 
 const placements = [
   {
-    name: "Rahul Kumar",
+    name: "Harshitha",
     course: "Full Stack Development",
-    company: "Infosys",
-    logo: infosys,
-    salary: "₹7.2 LPA",
+    company: " Concentrix",
+    logo: concentrix,
+    salary: "₹6.5 LPA",
     location: "Bangalore",
-    image: "https://i.pravatar.cc/300?img=11",
+    image: gallery1,
   },
   {
-    name: "Priya Sharma",
+    name: "Viswanath",
     course: "Data Analytics",
-    company: "Accenture",
-    logo: infosys, // Replace with Accenture logo
-    salary: "₹6.8 LPA",
-    location: "Hyderabad",
-    image: "https://i.pravatar.cc/300?img=32",
-  },
-  {
-    name: "Arjun Patel",
-    course: "AWS & DevOps",
-    company: "TCS",
-    logo: google, // Replace with TCS logo
-    salary: "₹8.5 LPA",
-    location: "Pune",
-    image: "https://i.pravatar.cc/300?img=15",
-  },
-  {
-    name: "Sneha Reddy",
-    course: "UI / UX Design",
-    company: "Wipro",
-    logo: google, // Replace with Wipro logo
-    salary: "₹6.4 LPA",
-    location: "Chennai",
-    image: "https://i.pravatar.cc/300?img=47",
-  },
-  {
-    name: "Amit Verma",
-    course: "Cloud Computing",
-    company: "Google",
-    logo: google,
-    salary: "₹18 LPA",
+    company: "cognizant",
+    logo: cognizant,
+    salary: "₹6.5 LPA",
     location: "Bangalore",
-    image: "https://i.pravatar.cc/300?img=18",
+    image: gallery2,
   },
   {
-    name: "Neha Singh",
-    course: "AI & ML",
-    company: "Microsoft",
-    logo: microsoft,
-    salary: "₹15 LPA",
-    location: "Hyderabad",
-    image: "https://i.pravatar.cc/300?img=44",
+    name: "Salma Simil",
+    course: "AWS & DevOps",
+    company: "PSG Group",
+    logo: Psg, 
+    salary: "₹6.5 LPA",
+    location: "Bangalore",
+    image: gallery3,
+  },
+  {
+    name: "Karthick",
+    course: "Software Engineering",
+    company: "Honeywell",
+    logo: honeywell, // Replace with Wipro logo
+    salary: "₹7 LPA",
+    location: "Bangalore",
+    image: gallery4,
+  },
+  {
+    name: "Merlins Ruskin",
+    course: "Cloud Computing",
+    company: "Birla opus",
+    logo: birla,
+    salary: "₹8 LPA",
+    location: "Bangalore",
+    image: gallery5,
   },
 ];
 

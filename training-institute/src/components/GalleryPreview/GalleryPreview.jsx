@@ -2,12 +2,12 @@ import "./GalleryPreview.css";
 import { ArrowRight, Images } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import gallery1 from "../../assets/beestechgallery/1.jpeg";
+import gallery1 from "../../assets/class/class1.jpeg";
 import gallery2 from "../../assets/beestechgallery/2.jpeg";
-import gallery3 from "../../assets/beestechgallery/3.jpeg";
-import gallery4 from "../../assets/beestechgallery/4.jpeg";
-import gallery5 from "../../assets/beestechgallery/5.jpeg";
-import gallery6 from "../../assets/beestechgallery/6.jpeg";
+import gallery3 from "../../assets/class/class4.jpeg";
+import gallery4 from "../../assets/beestechgallery/6.jpeg";
+import gallery5 from "../../assets/beestechgallery/3.jpeg";
+import gallery6 from "../../assets/teamouting/teamlunch2.jpeg";
 
 const galleryImages = [
   {

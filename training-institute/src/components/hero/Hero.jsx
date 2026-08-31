@@ -1,5 +1,6 @@
 import "./Hero.css";
-import heroImage from "../../assets/beestechgallery/10.jpeg";
+import heroImage from "../../assets/beestechgallery/hero.jpeg";
+import brochure from "../../assets/pdf/Beestechnologies.pdf";
 
 import {
   ArrowRight,
@@ -60,26 +61,27 @@ const Hero = () => {
 
           </div>
 
-          {/* Buttons */}
           <div className="hero-buttons">
 
-            <Link
-              to="/scholarship"
-              className="hero-btn hero-primary-btn"
-            >
-              Apply Now
-              <ArrowRight size={18} />
-            </Link>
+  <Link
+    to="/scholarship"
+    className="hero-btn hero-primary-btn"
+  >
+    Apply Now
+    <ArrowRight size={18} />
+  </Link>
 
-            <Link
-              to="/courses"
-              className="hero-btn hero-secondary-btn"
-            >
-              <Play size={17} />
-              Explore Courses
-            </Link>
+  <a
+    href={brochure}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="hero-btn hero-secondary-btn"
+  >
+    <Play size={17} />
+    Download Brochure
+  </a>
 
-          </div>
+</div>
 
         </div>
 

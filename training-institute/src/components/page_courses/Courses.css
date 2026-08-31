@@ -4,7 +4,7 @@
 
 .programs-page {
   width: 100%;
-  background: #ffffff; 
+  background: #ffffff;
   color: #2e2e2e;
 }
 
@@ -15,11 +15,7 @@
 
 .programs-page .container {
   width: min(1200px, 92%);
-
   margin: 0 auto;
-
-
-
   box-sizing: border-box;
 }
 
@@ -38,8 +34,6 @@
   overflow: hidden;
 }
 
-
-/* Decorative background circle */
 
 .programs-hero::after {
   content: "";
@@ -62,6 +56,7 @@
 
 .programs-hero-container {
   position: relative;
+
   z-index: 2;
 }
 
@@ -78,6 +73,7 @@
   color: #b88908;
 
   font-size: 11px;
+
   font-weight: 700;
 
   letter-spacing: 2px;
@@ -98,6 +94,7 @@
   color: #2e2e2e;
 
   font-size: 52px;
+
   font-weight: 800;
 
   line-height: 1.08;
@@ -140,6 +137,7 @@
   width: 100%;
 
   height: auto !important;
+
   min-height: 0 !important;
 
   padding: 0;
@@ -147,6 +145,7 @@
   background: #ffffff;
 
   border-top: 1px solid #e9e9e9;
+
   border-bottom: 1px solid #e9e9e9;
 }
 
@@ -163,9 +162,11 @@
   gap: 24px;
 
   height: auto !important;
+
   min-height: 0 !important;
 
   padding-top: 20px !important;
+
   padding-bottom: 20px !important;
 }
 
@@ -176,6 +177,7 @@
 
 .programs-search {
   width: 280px;
+
   height: 44px;
 
   flex-shrink: 0;
@@ -236,6 +238,7 @@
   font-family: inherit;
 
   font-size: 14px;
+
   font-weight: 400;
 }
 
@@ -365,8 +368,6 @@
   font-weight: 700;
 }
 
-
-/* Clear filter */
 
 .programs-results-header button {
   padding: 0;
@@ -581,6 +582,7 @@
 
 .program-detail-icon {
   width: 28px;
+
   height: 28px;
 
   flex-shrink: 0;
@@ -650,7 +652,7 @@
 
   justify-content: space-between;
 
-  gap: 15px;
+  gap: 20px;
 
   margin-top: auto;
 
@@ -659,22 +661,30 @@
 
 
 /* ==========================================
-   SALARY
+   PRICE SECTION
 ========================================== */
 
-.program-salary {
+.program-price-section {
+  min-width: 0;
+
   display: flex;
 
   flex-direction: column;
 
   align-items: flex-start;
+
+  gap: 4px;
 }
 
 
-.program-salary span {
+/* ==========================================
+   PRICE LABEL
+========================================== */
+
+.program-price-label {
   display: block;
 
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 
   color: #999999;
 
@@ -684,20 +694,124 @@
 
   letter-spacing: 0.7px;
 
+  line-height: 1.3;
+
   text-transform: uppercase;
 }
 
 
-.program-salary strong {
-  display: block;
+/* ==========================================
+   ORIGINAL PRICE + DISCOUNT
+========================================== */
 
-  color: #16803d;
+.program-price {
+  display: flex;
 
-  font-size: 16px;
+  align-items: center;
 
-  font-weight: 700;
+  flex-wrap: wrap;
+
+  gap: 8px;
 
   line-height: 1.3;
+}
+
+
+/* ==========================================
+   ORIGINAL PRICE
+========================================== */
+
+.program-original-price {
+  color: #999999;
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+  line-height: 1.3;
+
+  text-decoration: line-through;
+
+  text-decoration-thickness: 1px;
+
+  white-space: nowrap;
+}
+
+
+/* ==========================================
+   DISCOUNT
+========================================== */
+
+.program-discount {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 3px 7px;
+
+  background: #fff4cc;
+
+  color: #9a7200;
+
+  border-radius: 4px;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.3px;
+
+  line-height: 1.2;
+
+  white-space: nowrap;
+}
+
+
+/* ==========================================
+   DISCOUNTED PRICE
+========================================== */
+
+.program-discounted-price {
+  display: block;
+
+  margin-top: 1px;
+
+  color: #2e2e2e;
+
+  font-size: 21px;
+
+  font-weight: 800;
+
+  line-height: 1.2;
+
+  letter-spacing: -0.3px;
+
+  white-space: nowrap;
+}
+
+
+/* ==========================================
+   EXPECTED SALARY
+========================================== */
+
+.program-salary-text {
+  display: block;
+
+  max-width: 190px;
+
+  margin-top: 2px;
+
+  color: #777777;
+
+  font-size: 10px;
+
+  font-weight: 500;
+
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
 }
 
 
@@ -710,7 +824,11 @@
 
   align-items: center;
 
+  justify-content: center;
+
   gap: 5px;
+
+  flex-shrink: 0;
 
   padding-bottom: 3px;
 
@@ -727,6 +845,8 @@
   letter-spacing: 0.4px;
 
   text-transform: uppercase;
+
+  white-space: nowrap;
 
   transition:
     color 0.25s ease,
@@ -773,6 +893,7 @@
 
 .programs-empty-icon {
   width: 46px;
+
   height: 46px;
 
   display: flex;
@@ -888,6 +1009,7 @@
 
   .programs-page .container {
     padding-left: 20px;
+
     padding-right: 20px;
   }
 
@@ -964,6 +1086,18 @@
     min-height: auto;
   }
 
+
+  /* FOOTER */
+
+  .program-card-footer {
+    gap: 15px;
+  }
+
+
+  .program-salary-text {
+    max-width: 170px;
+  }
+
 }
 
 
@@ -977,6 +1111,7 @@
 
   .programs-page .container {
     padding-left: 18px;
+
     padding-right: 18px;
   }
 
@@ -1083,8 +1218,31 @@
   }
 
 
+  /* FOOTER */
+
   .program-card-footer {
+    align-items: flex-end;
+
+    gap: 15px;
+
     padding-top: 18px;
+  }
+
+
+  .program-discounted-price {
+    font-size: 20px;
+  }
+
+
+  .program-salary-text {
+    max-width: 180px;
+
+    font-size: 10px;
+  }
+
+
+  .program-enquire {
+    font-size: 10px;
   }
 
 }
@@ -1098,6 +1256,7 @@
 
   .programs-page .container {
     padding-left: 16px;
+
     padding-right: 16px;
   }
 
@@ -1148,17 +1307,45 @@
   /* FOOTER */
 
   .program-card-footer {
-    align-items: center;
+    align-items: flex-end;
+
+    gap: 12px;
   }
 
 
-  .program-salary strong {
-    font-size: 15px;
+  .program-price {
+    gap: 6px;
+  }
+
+
+  .program-original-price {
+    font-size: 12px;
+  }
+
+
+  .program-discount {
+    padding: 3px 6px;
+
+    font-size: 8px;
+  }
+
+
+  .program-discounted-price {
+    font-size: 19px;
+  }
+
+
+  .program-salary-text {
+    max-width: 170px;
+
+    font-size: 9px;
   }
 
 
   .program-enquire {
-    font-size: 10px;
+    font-size: 9px;
+
+    gap: 4px;
   }
 
 
@@ -1166,6 +1353,63 @@
 
   .programs-empty {
     padding: 35px 15px;
+  }
+
+}
+
+/* ==========================================
+   SCHOLARSHIP TERMS
+========================================== */
+
+.programs-terms {
+  margin-top: 30px;
+  padding: 18px 20px;
+
+  background: #fffaf0;
+
+  border: 1px solid #f1dfaa;
+  border-left: 3px solid #f4c542;
+
+  border-radius: 6px;
+}
+
+
+.programs-terms p {
+  margin: 0;
+
+  color: #777;
+
+  font-size: 11px;
+
+  line-height: 1.7;
+}
+
+
+.programs-terms p + p {
+  margin-top: 6px;
+}
+
+
+.programs-terms strong {
+  color: #555;
+
+  font-weight: 700;
+}
+
+
+@media (max-width: 768px) {
+
+  .programs-terms {
+    margin-top: 22px;
+
+    padding: 15px 16px;
+  }
+
+
+  .programs-terms p {
+    font-size: 10px;
+
+    line-height: 1.65;
   }
 
 }
